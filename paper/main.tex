@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,65,110}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Jeffery Kline},pdftitle={The Gaussian phase transition for strongly incoherent matrix completion}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Diag}{\operatorname{Diag}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\pTr}{\mathcal T}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\av}[1]{\left|#1\right|_2}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\oo}{\mathrm{o}}
+\title{\vspace{-2em}\bfseries The Gaussian phase transition for strongly incoherent matrix completion}
+\author{Jeffery Kline}
+\date{December 24, 2026}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that nuclear-norm minimization has the same limiting recovery threshold for uniformly sampled entries of a fixed strongly incoherent matrix as for Gaussian measurements. Let $X$ be a real $n\times n$ matrix with rank $k$, where $k/n\to a\in(0,1)$. Assume the strong incoherence conditions of Candès and Tao with parameter $n^{o(1)}$. The singular spaces, their relative orientation and all positive singular values are fixed before sampling.
+
+Above the Gaussian threshold, $X$ is the unique minimizer with probability tending to one. Below it, $X$ fails to minimize the nuclear norm with probability tending to one. At half rank the threshold is about 90.5\% of the entries. We also determine the limiting minimum operator norm of the normal component in the dual certificate equations.
+
+Both limits were known for independent uniformly random singular frames. For fixed frames, the main difficulty is to correct an approximate certificate without losing control of its operator norm. We prove a weighted inverse estimate that allows the correction and the approximate certificate to depend on the same sample.
+\end{abstract}
+\section{The recovery problem}
+How many entries determine a fixed matrix by nuclear-norm minimization when its rank grows in proportion to its dimension? For independent uniformly random left and right singular frames, Kline \cite[Theorems 1 and 2]{MC} obtained the Gaussian recovery threshold and the limiting minimum certificate norm. We show that the same two limits hold for each fixed sequence satisfying the strong incoherence conditions below. This includes examples in which the left and right singular spaces coincide.
+
+Fix a sequence $X=U\Sigma V^\top\in\R^{n\times n}$, where $U,V$ are orthonormal $k$-frames, $\Sigma$ is positive diagonal, and $a_n=k/n\to a\in(0,1)$. Write $S=UV^\top$. Assume
+\begin{equation}\label{eq:si}
+\max\{\norm{UU^\top-a_nI}_{\max},\norm{VV^\top-a_nI}_{\max},
+\norm{S}_{\max}\}\le n^{-1/2+o(1)}.
+\end{equation}
+Here $\|\cdot\|_{\max}$ is the largest absolute entry. Cand\`es and Tao introduced this family in 2009 under the name \emph{strong incoherence} \cite[conditions A1 and A2]{CT}. Their square-matrix bound is $\mu\sqrt{k}/n$ on the three quantities. Thus \eqref{eq:si} is exactly their condition with $\mu=n^{o(1)}$ in this regime. The first two bounds control the leverage scores and off-diagonal correlations in each singular space. The third controls how the two spaces are paired. All three quantities are independent of the choice of singular bases.
+
+Observe $\Omega$, a uniform subset of $m$ entries with $m/n^2\to b\in(0,1)$, or sample entries independently with probability $b$. Given the locations and values, minimize $\|Y\|_*$ subject to $Y_{ij}=X_{ij}$ on $\Omega$, where $\|\cdot\|_*$ is the sum of singular values. No frames or spectrum are supplied. Let $T$ have density $\sqrt{4-x^2}/\pi$ on $[0,2]$. For $c>0$ put
+\begin{equation}\label{eq:curve}
+ b_c(a)=a(2-a)+\min_{t\ge0}
+ \left\{a(1-a)t^2/c^2+(1-a)^2\E(T-t)_+^2\right\}.
+\end{equation}
+The curve $b_1$ is the asymptotic Gaussian nuclear-norm threshold \cite{ALMT,MC}. At half rank it is about $90.5\%$ observed.
+
+\begin{theorem}[Recovery]\label{th:main}
+Under \eqref{eq:si}, if $b>b_1(a)$, with probability tending to one the unique minimizer is $X$. If $b<b_1(a)$, with probability tending to one $X$ is not a minimizer.
+\end{theorem}
+The quantifier is for each sequence fixed before sampling. A common mask working for all targets simultaneously is not asserted. No conclusion is made at the critical point.
+
+Write $P=I-UU^\top$, $Q=I-VV^\top$, and $B(Y)=PYQ$. Call matrices in the range of $B$ normal. Use $\|\cdot\|$ for operator norm and $\av{Y}=\|Y\|_F/\sqrt n$. Write $M$ for projection onto the \emph{missing} entries. Set
+\[
+ \mc=\inf\{\|Z\|: BZ=Z,\ M(S+Z)=0\},\qquad \inf\varnothing=+\infty.
+\]
+\begin{theorem}[Certificate norm]\label{th:cert}
+Under the same assumptions, if $a(2-a)<b<1$, then $\mc$ converges in probability to the unique $c>0$ such that $b_c(a)=b$. For $b\le a(2-a)$ it tends to infinity in probability.
+\end{theorem}
+The proof treats both sides of every fixed $b_c$. The vanishing of the least squared residual above the curve is only an intermediate conclusion. It permits error on a few rows large enough to spoil exact feasibility.
+
+\subsection{Scope and comparison}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.48\linewidth}p{.46\linewidth}@{}}
+\toprule
+Family & Covered by \eqref{eq:si}?\\ \midrule
+Independent Haar singular frames & Yes, with high probability\\
+Arbitrary positive spectra & Yes, on admissible frames\\
+Unbounded condition numbers & Yes, for noiseless data in exact arithmetic\\
+Walsh and real Fourier constructions & Some, with the choices below\\
+Symmetric indefinite targets & Some, even with identical singular spaces\\
+Positive semidefinite targets of proportional rank & No\\
+Spaces concentrated on single coordinates & No\\
+All targets with bounded leverage scores & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+Start with a real orthogonal basis with entries bounded by $C/\sqrt n$, such as a normalized Walsh or real Fourier basis. Take a uniform subset of $k$ columns to form $W$. A tail bound for sampling without replacement and a union bound give $\|WW^\top-a_n I\|_{\max}=O(\sqrt{\log n/n})$ with high probability. Indeed each sum samples products bounded by $C^2/n$ and the mean is $a_n I$ entrywise. Independent diagonal signs $D$ give the same bound on $\|WDW^\top\|_{\max}$ by the sign tail bound. Fix any successful choices with both signs before drawing $\Omega$. Then $U=W$, $V=WD$ give admissible symmetric indefinite examples for arbitrary positive singular values. This relative orientation has probability zero under independent Haar sampling. Appendix~\ref{app:example} gives an explicit family.
+
+For a positive semidefinite target, $S$ is a projection of trace $k$, so its maximum diagonal entry is at least $a_n$. Chen \cite{Chen} explains why joint incoherence can be removed from classical low-rank guarantees. The alignment example in \cite[Section 1]{MC} uses random spaces paired at a single entry. The following deterministic version gives failure with probability tending to one if A2 is simply dropped. Take $J=WW^\top$ of rank $3n/4$ from a Walsh subset as above. It satisfies A1 with constant diagonal $3/4$. If $(i,i)$ is missing, for $0<t<1$
+\[
+ \|J-t e_i e_i^\top\|_*=3n/4-1+\sqrt{1-t+t^2}<\|J\|_*.
+\]
+The block on the span of $Je_i,(I-J)e_i$ has trace $1-t$ and determinant $-t/4$. The other eigenvalues are unchanged. With high probability a diagonal entry is missing at every fixed observed fraction below one, including $99\%$. This shows why some alignment control matters. It does not prove necessity of the precise scale in A2.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.31\linewidth}p{.63\linewidth}@{}}
+\toprule
+Result & Sampling guarantee\\ \midrule
+Cand\`es--Tao \cite[Thm.~1.2]{CT} & Sufficient bound $C\mu^2 n k\log^6 n$, vacuous at proportional rank\\
+Kline \cite[Thms.~1--2]{MC} & Sharp Gaussian threshold with independent Haar frames\\
+Theorems~\ref{th:main}--\ref{th:cert} & Same curve for each fixed strongly incoherent sequence with $\mu=n^{o(1)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Relation to fixed-target bounds.}
+Hariri \cite[Theorem 1.1]{Hariri} and Yan et al.\ \cite[Theorem 1 and Remark 2]{Yan} obtain order $\mu_0 n k\log(2n)$ under ordinary leverage-score incoherence with parameter $\mu_0\ge1$. At proportional rank the Bernoulli lower bound on the sampling probability in the former exceeds one, and the capped bound in the latter requires full observation. Both works already treat fixed targets. The distinction here is a sharp constant at proportional rank under the stronger condition \eqref{eq:si}. The curve \eqref{eq:curve} and its inverse in Theorem~\ref{th:cert} were obtained for independent Haar frames in \cite{MC}. The new assertion concerns each fixed choice of both spaces and their pairing.
+
+\subsection{How the proof works}
+The fixed computations in \cite[Sections 2--3]{MC} have a deterministic counterpart. A reduction of labelled paths replaces integration over the singular frames. Coloring the vertices gives bounded operator norms for a special class of polynomial approximations. This yields a normal matrix of strictly feasible norm whose residual is small on average.
+
+To correct it we keep an independent random fraction of the original erasures, as in \cite[Section 4]{MC}. There an independent rotation in the nonzero singular space controls the variance of the correction. Such a rotation changes the present target. Here we estimate the interpolation map itself. For deterministic squared weights, a resolvent calculation gives exponential decay of the two variance matrices of the successive terms of its inverse series. A moment inequality transfers this decay to weights of fixed degree in the same mask. A separate calculation for each finite sum gives a bound independent of that degree. The order of these two estimates matters.
+
+All comparisons are asymptotic. In the proof an event holds with overwhelming probability if its complement has probability $O_D(n^{-D})$ for each fixed $D>0$. Bounds $n^{s+o(1)}$ on such events mean $n^{s+\epsilon}$ for every fixed $\epsilon>0$ with overwhelming probability. All polynomial computations below have deterministic polynomial worst-case bounds for fixed degree.
+\input{paths}
+\input{inverse}
+\input{weights}
+\input{closing}
+\input{references}
+\end{document}

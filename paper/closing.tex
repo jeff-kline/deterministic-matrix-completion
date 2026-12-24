@@ -1,0 +1,37 @@
+\section{From approximate feasibility to exact recovery}\label{sec:close}
+Fix $c>0$ and $b>b_c(a)$. Choose $0<c_0<c'<c$ and $b_0<b$ with $b_0>b_{c_0}(a)$ by continuity. Put $p=1-b_0$, so $0<p<(1-a)^2$. Use a Bernoulli mask of initial erasures of probability $p$ and the marked-path pilot $Z$ constructed in the proof of Proposition~\ref{prop:pilot}. Choose $\theta\in(0,1)$ with $1-b<\theta p<p$. Independently retain each initial erasure with probability $\theta$, using Bernoulli indicators $\tau_i$.
+
+On $\mathcal G$, the map $L=T_{\rm inv}$ is a right inverse on the initial erasures with normal range. Indeed $BL=L$ and $ML=MBM(I-MHM)^{-1}M=M$. Write $L_i$ for its reshaped columns and set
+\[
+ \Delta=-\sum_i\frac{\tau_i-\theta}{1-\theta}\,r_i L_i .
+\]
+This is normal. On each retained erasure it equals $-r_i$, giving exact cancellation. The design of $Z$ and $L$ can depend on the whole initial mask.
+
+Condition on that mask. For the coefficients $r_i L_i$ the two Gaussian variance matrices are precisely the two $W$ of Proposition~\ref{prop:variance}. The vectorized coefficient norm is at most $\|L\|\|r\|_{\max}\le Cn^{-1/2+o(1)}$ with overwhelming probability. By \eqref{eq:bb} and the bounded multiplier comparison,
+\[
+ \E_\tau\|\Delta\|\le C_{p,a,\theta}\eta+o_{\PP}(1).
+\]
+For each fixed $\eta$, the probability that the retained mask has no normal certificate of norm strictly below $c$ has limit superior at most $C_{p,a,\theta}\eta/(c-c')$. To see this, restrict to the gap and pilot events and to conditional expectations at most the displayed main term plus an arbitrary fixed tolerance. Use conditional Markov and then send the tolerance to zero. The nonexistence event depends only on the final mask and the fixed target. Its law is independent of $\eta$, so sending $\eta$ to zero proves existence with probability tending to one.
+
+The retained erasures have independent probability $\theta p$. Couple by a uniform ordering so that they contain the requested erasures with probability tending to one, for either sampling rule. A certificate works on every smaller set as well. This proves $\mc<c$ with high probability above $b_c$. Below $b_c$, \eqref{eq:distance} and compactness give $\mc>c$ with high probability. The function $c\mapsto b_c$ decreases continuously and strictly from $1$ to $a(2-a)$ by \eqref{eq:curve}: the minimizing $t$ is positive for $c>0$, stays bounded on compact parameter intervals, and tends to zero as $c\downarrow0$. Testing $t=2$ handles $c\to\infty$. Bracketing by fixed $c$ proves Theorem~\ref{th:cert}.
+
+For clarity, the subgradients of the nuclear norm at $X$ are $S+D_1$. This follows from duality with the operator ball, since a maximizing contraction acts as the prescribed isometry on every positive singular direction. Its cross blocks vanish. Thus the directional derivative at $X$ in direction $Y$ equals
+$\langle S,Y\rangle+\|BY\|_*$. If $\mc>1$, projecting zero onto the compact convex set $M(S+D_1)$ gives a nonzero nearest point $w$. The feasible direction $-w$ has derivative at most $-\|w\|_F^2$. If $\mc<1$, take a certificate $Z$ of norm below one. For every feasible direction $MY=Y$, the derivative is at least
+$(1-\|Z\|)\|BY\|_*$. On the gap event inherited from the initial mask, $\|BY\|_F^2\ge g\|Y\|_F^2$ for these directions. This proves uniqueness and Theorem~\ref{th:main}.
+
+\paragraph{What the argument uses.}
+The interpolation estimates apply at every fixed positive distance above the dimension count. The value of the sharper nuclear-norm threshold enters through the fixed computations in \eqref{eq:distance}. The auxiliary masks, inverse and target-dependent polynomial are used to prove existence of a certificate. The minimization itself requires none of them.
+
+\appendix
+\section{An explicit half-rank example}\label{app:example}
+Take even $t\ge2$, $m=2^{2t}$, $n=2m$, $k=m$. Index a normalized Walsh matrix $W$ by pairs of $t$-bit vectors. For binary $t\times t$ matrices $D$ set
+\[
+ A_D=W\Diag\big((-1)^{x^\top D y}\big)_{x,y},\qquad A_\infty=I_m .
+\]
+Take $D=0,I_t,C$, with $C$ block diagonal with repeated blocks
+$\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$. The difference of any two finite indices is invertible over $\mathbb F_2$. Thus $A_D A_{D'}^\top$ has every entry of magnitude $1/\sqrt m$ for distinct indices. For finite indices, summing first over $y$ in the Walsh sum forces a unique $x$. The identity case is immediate.
+
+Define $U$ by vertically stacking $A_\infty,A_0$ and dividing by $\sqrt2$, and define $V$ in the same way from $A_{I_t},A_C$. These are orthonormal frames. Their centered projections have zero diagonal blocks and off-diagonal entries of magnitude $1/(2\sqrt m)$ in the other blocks. The entries of $UV^\top$ all have that same magnitude. The estimator receives no information about these bases. The supply of fixed examples is independent of the choice of positive singular values.
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.

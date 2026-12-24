@@ -1,0 +1,92 @@
+\section{Deterministic paths and approximate certificates}\label{sec:paths}
+There are two types of labels, row and column, each with $n$ values. The algebra of deterministic factors has diagonal blocks in the spans of $I,P$ and $I,Q$, and cross blocks spanned by $S$ or $S^\top$. This follows from $PS=SQ=0$, $SS^\top=I-P$, $S^\top S=I-Q$. A word is a matrix product of compatible factors. A mark on an interval of the word multiplies each summand by the mask variable of the two end labels of that interval, of opposite types. We allow transposes, finite linear combinations, bounded scalar functions of a mark that are the same at every cell, and equality or distinctness restrictions between positions of the same type. In expectations we can also use independent auxiliary masks with iid entries of bounded fixed moments, multiplying by individual entries at further marks. Coefficients are bounded and all patterns are fixed. Matrix multiplication concatenates paths and a mask application marks their endpoints.
+
+\begin{lemma}[Path estimates]\label{lem:paths}
+For any fixed expressions as above the following statements hold.
+\begin{enumerate}
+\item In expectations of products of normalized traces, the contribution from each exact equality pattern differs by $n^{-1/2+o(1)}$ or less from the independent Haar-frame calculation with the same dimensions. This holds for both sampling models.
+\item The expectation of an open path matrix is within $n^{-1/2+o(1)}$ in operator norm of the corresponding deterministic algebra with bounded coefficients.
+\item For an independent Bernoulli mask at fixed density and a cross-type matrix $A$ built using only the mask,
+\[
+ \max_{ij}|A_{ij}|+
+ \max_i\left|\sum_j A_{ij}^2-\E\av A^2\right|+
+ \max_j\left|\sum_i A_{ij}^2-\E\av A^2\right|
+ \le n^{-1/2+o(1)}
+\]
+with overwhelming probability.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix an exact partition of the positions, with equalities and all remaining disequalities within each type specified. The expected weight of the marks is constant on it, including when different intervals have identical endpoint pairs. Freeze this scalar before reducing the sum. Write $\delta=n^{-1/2+o(1)}\ge n^{-1/2}$ for a bound in \eqref{eq:si}. Permit an algebra edge plus an operator error $O(\delta)$. This class is closed under boundedly many products. The diagonal of a same-type edge as a diagonal matrix equals the normalized trace of its algebra part times $I$ up to such an error. Off-diagonal and cross entries are $O(\delta)$.
+
+For a product of $s$ cycles normalized by $n^{-s}$ use the following reductions.
+\begin{enumerate}
+\item Adjacent equal positions contribute a diagonal that can be absorbed into the next edge. On a one-edge cycle shared with another cycle insert its diagonal at a remaining occurrence, retaining the factor $1/n$. On a private one-edge cycle sum the normalized trace and subtract each forbidden label by the shared operation.
+\item Sum a class occurring once by multiplying its incident edges. Subtract once for each other class of its type the term imposing equality with that class. The product shortens the path and each subtraction reduces the class count.
+\item When neither operation applies in a nonempty pattern, there are $v$ classes and $d\ge2v$ edges. Absolute summation costs at most $n^{v-s}(C\delta)^d\le n^{-s+o(1)}$.
+\end{enumerate}
+Induct on edges and then classes. Scalar normalized traces are kept exact until their remaining sums have been bounded. More precisely, the terminal small sums may be replaced by zero and each exact normalized trace by that of its algebra part at total cost $O(\delta)+n^{-1+o(1)}$, since a fixed pattern has a bounded number of reduction steps. The leading deterministic scalars depend only on the multiplication table and normalized traces of the algebra. Independent Haar frames satisfy \eqref{eq:si} with overwhelming probability at the scale $C_D\sqrt{\log n/n}$ by concentration of the squared projected norms on coordinate vectors and their normalized pairwise sums and differences, and sphere concentration for $S$ conditional on the first frame. Polynomial worst-case bounds dispose of exceptional frames.
+
+For an open path, if the end labels agree use a rooted cycle, keeping the root unsummed. Its terminal bound is $n^{v-1}(C\delta)^{2v-1}$ unless only the root diagonal remains. This gives a scalar diagonal up to $O(n^{-1/2+o(1)})$. A zero-edge path is an identity. A single edge with distinct ends gives the edge, with the diagonal removed for like types. When a distinct end occurs only once, remove its edge by ordinary matrix multiplication with the shorter path, subtracting all assignments of that end to an existing class of its type. Each subtracted term now has fewer classes. The bounded operator norm of the removed edge preserves the error. The same rule applies at the other end. After internal reductions a terminal path with distinct ends has every class repeated and $d+1\ge2v$. Its entries are bounded by $n^{v-2}(C\delta)^d\le n^{-3/2+o(1)}$, as required.
+
+For the third assertion apply the rooted calculation to $AA^\top$ or $A^\top A$. The means of the diagonal entries agree to $n^{-1/2+o(1)}$, hence agree with their average to this accuracy. In the variance use two cycles through the same root. The covariance of the mark weights is zero unless a marked cell is common to both cycles. They then share at least two classes of opposite types. Both persist throughout the reductions, since deleting a singleton or shortening adjacent repetitions cannot remove the last visit of either cycle to a shared class. The root occurs at least twice, giving $d\ge2v$ and a variance bound $n^{v-1}(C\delta)^d\le n^{-1+o(1)}$. For $\E A_{ij}^2$ keep both prescribed endpoints, of opposite types, in one cycle. Now $d\ge2(v-2)+2$ gives the same bound. This latter argument also works with independent finite-valued vertex colors and restrictions on those colors. Their mean weights depend only on the exact partition.
+
+We record the moment upgrade used here and later. On a fixed finite product alphabet with independent coordinates and each positive single-site mass bounded below, for even $m\ge 4$ and degree $d$ in the number of distinct sites,
+\begin{equation}\label{eq:hc}
+ \|f\|_{L^m}\le C_m^{d/2}\|f\|_{L^2}.
+\end{equation}
+For a one-site centered function $Y$ with $\|Y\|_2=1$, the difference $\|t+Y\|_m^2-t^2$ is bounded above uniformly in real $t$ by expansion at infinity and compactness. Decompose in an orthonormal basis at the last site into a constant coefficient and centered coefficients, apply this one-site bound conditionally, then the triangle inequality in $L^{m/2}$. Each centered coefficient loses one degree. Induction gives \eqref{eq:hc} with $C_m\ge1$. Taking sufficiently high fixed moments and a union bound proves the assertion.
+\end{proof}
+
+\paragraph{\texorpdfstring{The finite computation inherited from \cite{MC}.}{The finite computation inherited from Kline.}}
+For $D_c=\{Z:BZ=Z,\ \|Z\|\le c\}$ put $f(Z)=\av{M(S+Z)}^2/2$. Starting from zero iterate
+\[
+ Z_{j+1}=\clip_c\big(B[Z_j-M(S+Z_j)]\big)
+\]
+where $\clip_c$ caps singular values at $c$. Projection onto $D_c$ first applies $B$ and then the cap. The projected-gradient bound is
+$0\le f(Z_j)-\min_{D_c} f\le c^2/(2j)$ for $j\ge1$ \cite[Lemma 3.5]{MC}.
+
+We use two specific conclusions of \cite[Section 2.7 and Lemma 3.6]{MC}. In the independent Haar-frame coordinate model the minimum converges in probability to a constant, positive for $b<b_c$ and zero for $b>b_c$. For fixed $j$ the iterates and their pre-clip inputs can be approximated to any fixed accuracy in $\av{\cdot}$ with probability tending to one by finite linear combinations of the simple paths of \cite[Section 2]{MC}. Each path is distinct within types at every vertex, marked intervals are nested or edge-disjoint, and no interval is marked twice. All these approximants have compactly supported limiting singular laws with convergence of all fixed moments.
+
+Here is why these conclusions transfer. Every trace test of the finite paths, including products of two trace tests for convergence in probability, transfers by Lemma~\ref{lem:paths}. The same applies to the squared errors of the finite linear, multiplication and mask rules on those paths. For clipping, approximate the odd extension by an odd polynomial on an interval strictly containing the limiting singular support. Higher moment convergence makes every fixed polynomial tail outside the interval negligible. The resulting products reduce back to finite simple paths by the same squared-error tests. Concretely, for a finite combination $X$ with squared singular law supported in the limit on $[0,K]$, choose $L^2>K$. For each fixed integer $m$, the contribution of singular values above $L$ to the normalized $2m$ moment tends to zero in probability. This follows by bounding it by $L^{-2h}$ times the $(2m+2h)$ moment and then letting $h$ increase. Thus for any fixed odd approximating polynomial the normalized squared error outside $[0,L]$ tends to zero. The squared distance between the resulting polynomial and its simple-path reduction is itself a finite trace test. On a singular value decomposition $X=U_X D_X V_X^\top$, the polynomial means $U_X g(D_X)V_X^\top$, a finite linear combination of $X(X^\top X)^j$. All the actual operations on the iterates are Lipschitz in $\av{\cdot}$, with the pre-clip linear part $B(I-M)$ contractive. Thus the finite approximations and the limiting objective values transfer by induction. Finally send $j$ to infinity. In particular
+\begin{equation}\label{eq:distance}
+ \min_{D_c} f \ \longrightarrow\ f_\infty(c,b)
+\quad\text{in probability},\qquad
+ f_\infty>0\ (b<b_c),\quad f_\infty=0\ (b>b_c).
+\end{equation}
+We have used no operator-norm approximation of the true iterates.
+
+\subsection{A polynomial inside the operator ball}
+For a matrix $X$ depending on the Bernoulli mask let $J_X$ have columns $\operatorname{vec}(X(M^{(i)})-X(M))$, where $M^{(i)}$ toggles bit $i$. All such derivative norms are between Euclidean spaces with Frobenius norms on matrix outputs.
+
+We use the Gaussian estimate of Bandeira, Boedihardjo and van Handel \cite[Corollary 2.2 and Lemma 2.5]{BB}. For independent standard normals $\gamma_i$ and real matrices $A_i$ of size $n$ it gives
+\begin{equation}\label{eq:bb}
+ \E\left\|\sum_i\gamma_i A_i\right\|\le
+ 2\sigma+C\sqrt{\sigma v}\log^{3/4}(2n),
+\end{equation}
+where $\sigma^2$ is the maximum of $\|\sum A_i A_i^\top\|,\|\sum A_i^\top A_i\|$, and $v$ is the norm of the matrix with columns $\operatorname{vec}(A_i)$. A constant factor in the second term covers self-adjoint dilation. For independent centered bounded multipliers the same right side up to a constant follows by symmetrizing, contracting the resulting signed coefficients and using Jensen on independent absolute Gaussian values. This comparison also works for $L^m$ norms of the operator norm. The Gaussian $L^m$ norm is bounded by the expectation plus $C\sqrt m\,v$ by Gaussian concentration, since the Euclidean Lipschitz constant is at most $v$.
+
+\begin{lemma}[Coloring]\label{lem:color}
+Every fixed simple path $A$ in the preceding approximation has $\|A\|\le C_A$ and $\|J_A\|\le n^{-1/2+o(1)}$ with overwhelming probability.
+\end{lemma}
+\begin{proof}
+Assign independently to each physical vertex a uniform color from the path positions of its type. Require at each position its own color. A simple assignment survives with the same fixed positive probability, while every repeated vertex is excluded. Thus the path equals a constant times the average of these colored evaluations. Empty paths are identities. Conditional on the colors each mark uses a separate rectangular block of independent mask variables. Indeed the color pair records both endpoints and marked intervals are distinct. Evaluate inside out, using diagonal color projections on the individual deterministic edges and ordinary multiplication between marks.
+
+The input at every mark has maximum entry $n^{-1/2+o(1)}$ with overwhelming probability by the two-endpoint argument in Lemma~\ref{lem:paths}, including the vertex colors. Given the colors and inner blocks, multiplication by the next centered mask uses fresh independent bounded variables. In \eqref{eq:bb} its $\sigma$ is at most the input operator norm, and $v$ is at most the maximum entry. With $m=\lceil \log^2 n\rceil$ the moment comparison and Markov give a fixed operator bound with overwhelming probability if the input has a fixed bound and maximum entry at most $n^{-1/3}$. For the standardized Bernoulli marks the bound on the multipliers depends only on the initial erasure probability. A noncentered multiplier adds a bounded scalar multiple of the input. Induct up the fixed expression, taking products of the operator bounds at multiplication nodes.
+
+Each colored expression is multilinear in the individual bits. Its differential in the mask, applied to a Euclidean unit vector of changes, has Frobenius norm $n^{-1/2+o(1)}$. In each product-rule term the changed mark costs at most its maximum input entry times the norm of the change. The subsequent products cost bounded operator norms and subsequent masks cost bounded entry multipliers. Toggling changes the columns of the differential only by signs. Both estimates pass through the color average by convexity. More explicitly, the conditional probability of a bad coloring given the mask is smaller than any prescribed inverse power with overwhelming probability, by Markov and the joint bounds. On bad colorings both quantities are at worst polynomial in $n$.
+\end{proof}
+
+\begin{proposition}[Approximate certificate]\label{prop:pilot}
+Take Bernoulli erasures with fixed probability $p>0$, $1-p>b_{c_0}$ and $c'>c_0>0$. For each fixed $\eta>0$ there is a fixed finite linear combination $Z$ of the marked paths of Lemma~\ref{lem:paths}, such that $BZ=Z$ identically and $\|Z\|\le c'$ with probability tending to one. Its residual $r=M(S+Z)$ satisfies
+\begin{equation}\label{eq:res}
+ \E\av r^2\le\eta^2,\qquad
+ \|r\|_{\max}+\|J_r\|\le n^{-1/2+o(1)}
+\end{equation}
+for all sufficiently large $n$, with overwhelming probability for the second bound. The largest row or column sum of $(\E r_{ij}^2)_{ij}$ is at most $\eta^2+o(1)$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:distance} and the gradient bound, a fixed number of iterations capped at $c_0$ gives residual at most $\eta/4$ in $\av{\cdot}$ with probability tending to one. Approximate the last pre-clip input by a finite simple-path combination in $\av{\cdot}$ to accuracy $\eta/4$, projecting the approximation by $B$. By Lemma~\ref{lem:color} it has bounded operator norm with overwhelming probability. Approximate the last cap on this fixed interval by an odd polynomial with uniform error smaller than $\min(c'-c_0,\eta/4)$. Its output $Z$ is normal, has the required norm bound and gives $\av r\le3\eta/4$ with probability tending to one. Uniform integrability follows from the overwhelming norm bounds and polynomial worst case.
+
+This construction stays in the path class. Multiplying on the left by $P$ and on the right by $Q$ adds deterministic edges. Each term in the final odd singular-value polynomial concatenates a fixed number of the projected paths or their transposes, keeping all within-factor restrictions. Equality of labels across factors is unrestricted except at the joined ends. Addition of $S$ and a final mark give the residual $r$. The maximum and line estimates now follow from Lemma~\ref{lem:paths}. For the toggles, if $X,Y$ are factors, the extra second-order difference in $XY$ has column map of norm at most $\sqrt n\|J_X\|\|J_Y\|$. Indeed duplicate a basis vector to its tensor square, apply $J_X\otimes J_Y$, then contract the common matrix index, of norm $\sqrt n$. The two linear terms cost $\|X\|\|J_Y\|+\|Y\|\|J_X\|$. This proves the required Jacobian estimate for the polynomial. The final mask contributes a contraction of $J_Z$ plus a diagonal matrix bounded by $\|S+Z\|_{\max}+\|J_Z\|$, which has the required size.
+\end{proof}

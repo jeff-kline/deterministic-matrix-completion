@@ -1,0 +1,180 @@
+\section{A weighted estimate for the inverse}\label{sec:inverse}
+Identify cells with $N=n^2$ coordinates, in row order. Then $B=P\otimes Q$, $H=I-B$. Throughout this section $M$ has independent Bernoulli diagonal entries of fixed mean $0<p<(1-a)^2$. Write
+\[
+ s=1-a_n,\qquad q=s^2,\qquad \rho=1-q.
+\]
+These parameters use the actual ranks. There is no assumed rate of convergence of $a_n$. Both centered projections $B-qI$ and $H-\rho I$ have maximum entry at most $n^{-1/2+o(1)}$.
+
+For a matrix on the cell space let $\pTr$ denote either unnormalized partial trace, so that for vectorized real $x,y$ with reshapes $X,Y$ one has $\pTr(xy^\top)=XY^\top$ or $X^\top Y$. This positive map has norm $n$. For a nonnegative cell vector $d$ let $L(d)$ be the largest row or column sum on reshaping. Define
+\[
+ F(z)=M(I-zHM)^{-1},\qquad A(z)=I+zHF(z),\qquad
+ T_j=B M(HM)^j .
+\]
+In particular $BF(z)=\sum_{j\ge0}z^j T_j$ near zero. We need the following estimate for deterministic $d$.
+\begin{proposition}\label{prop:weighted}
+Let $D=\Diag(d)$, $d\ge0$, $\|d\|_\infty\le n^{-1+o(1)}$, $L(d)=O(1)$. For some fixed $R_*>1$ and $\epsilon>0$, uniformly for $j\ge0$ and either partial trace,
+\begin{equation}\label{eq:geom}
+ \|\pTr\,\E T_j D T_j^\top\|\le
+ C R_*^{-2j}\big(L(d)+n^{-\epsilon}\big)+O_K(n^{-K})
+\end{equation}
+for every fixed $K$. Constants in the main term depend only on $p$ and the limiting rank fraction.
+\end{proposition}
+
+\subsection{The gap and the scalar functions}
+There is a fixed $g>0$ for which
+\begin{equation}\label{eq:gap}
+ \mathcal G=\{\|MHM\|\le1-g\}
+\end{equation}
+holds with overwhelming probability. We obtain this probability strength from the statement of Blanchi \cite[Theorem 1.1]{Bl} by taking a direct sum. Fix $p'$ strictly between $p$ and $q_\infty=(1-a)^2$ and choose
+\[
+ 0<g<\left(\sqrt{q_\infty(1-p')}-\sqrt{p'(1-q_\infty)}\right)^2 .
+\]
+For any fixed $D>0$ take $m=\lceil n^D\rceil$ copies of $B$ in a block diagonal projection of order $mN$. Its rank fraction is still $q$ and its centered maximum entry is $n^{-1/2+o(1)}=o((\log(mN))^{-2})$. By the cited theorem the compression to a uniform subset of $\lfloor p'mN\rfloor$ cells has no zero eigenvalue and smallest eigenvalue above $g$ with probability tending to one. A Bernoulli subset with parameter $p$ is contained in such a set with high probability under a common uniform ordering. Thus by interlacing all the independent Bernoulli block compressions satisfy the gap with high probability. If one block fails with probability $\pi_n$, we have $(1-\pi_n)^m\to1$, giving $\pi_n=o(n^{-D})$. This proves \eqref{eq:gap}, with the empty compression counted as good.
+
+In expectations involving resolvents outside the unit disk set the resolvent expressions to zero on $\mathcal G^c$. On $\mathcal G$, $F$ is the zero-padded inverse of $I-zMHM$ on the selected cells. Thus $F,A$ are uniformly bounded in a disk of radius strictly greater than one.
+
+Use the branch at zero of
+\begin{equation}\label{eq:u}
+ u=z\big(p+(1-p)\rho u\big)(1+qu),\qquad
+ \lambda=p+(1-p)\rho u,\quad \ell=\frac{\lambda}{p(1-\rho u)}.
+\end{equation}
+At $z=1$ the smaller fixed point is $u_1=p/[q(1-p)]$, the other being $1/\rho$. The derivative of the right side there is strictly below one at the smaller root, uniformly for large $n$. Iteration from zero has nonnegative coefficients and remains bounded at $1+\delta$ for some fixed $\delta>0$, by the continued smaller positive root. Consequently $|u(z)|\le u(|z|)$ in that disk. Shrink the disk as necessary. The identities
+\begin{align}
+ \lambda&=\frac{p\ell}{1-p+p\ell},&
+ h&=\rho(1+qu),& \ell&=(1-zh)^{-1},\label{eq:scalar}\\
+ f&=\lambda(I-z\lambda H)^{-1}=p\ell[I+u(H-\rho I)],&
+ h(1-p+p\ell)&=\frac{\rho}{1-z\lambda}\nonumber
+\end{align}
+follow by substitution. The denominators and $\ell$ are bounded away from zero. In particular $\lambda=0$ would imply $u=0$ and then $\lambda=p$. On a fixed closed disk of radius $R>1$, common to the gap and these formulas, we have
+\begin{equation}\label{eq:contraction}
+ (1-p)(1+|u|^2 q\rho)\le 1-\delta_0
+\end{equation}
+for some $\delta_0>0$. At radius one the difference from one is at least $p(q-p)/[q(1-p)]$.
+
+\subsection{Entry control}
+For a bit $i$ let superscripts $0,1$ denote its forced states with the other bits unchanged. Put $a_i=A^0_{i:}$, a row vector, and $\ell_i=F^1_{ii}$. The rank-one inverse formula gives
+\begin{equation}\label{eq:rank}
+ F^1-F^0=\ell_i a_i^\top a_i,\qquad A^1_{i:}=F^1_{i:}=\ell_i a_i,\qquad (a_i)_i=1 .
+\end{equation}
+For example, in the coordinate order with $i$ last in the augmented set, the added row and column of $I-zMHM$ have off-diagonal part $-zH_{iJ}$ and its transpose, with $J$ the old set. The Schur complement is $1-zH_{ii}-z^2 H_{iJ}F^0_{JJ}H_{Ji}$. The block inverse has difference equal to its reciprocal times the outer product of the row with entries $zH_{iJ}F^0_{JJ}$ on $J$ and $1$ at $i$. This is exactly \eqref{eq:rank} after zero padding. Transposes in analytic identities have no conjugation. In particular $\ell_i^{-1}=1-z(H+zHF^0H)_{ii}$. On the simultaneous gap event these factors and their inverses are bounded. Forcing or toggling any fixed number of bits costs at most a fixed probability ratio for each pattern. Polynomially many such events may be required simultaneously.
+
+\begin{lemma}\label{lem:entry}
+For some $\delta>0$ and $1<R_*<R$, uniformly on $|z|\le R_*$ with failure probability $O(n^{-30})$,
+\[
+ \max_i|\ell_i-\ell|+\max_{i\ne j}(|F_{ij}|+|A_{ij}|)\le n^{-\delta}.
+\]
+The conclusion holds simultaneously for all masks within Hamming distance two.
+\end{lemma}
+\begin{proof}
+First take $|z|$ small with no exceptional masks. Put $K=(I-zHM)^{-1}H=H+zHFH$ and $h_i=K^0_{ii}$. Then $A=I+zKM$, $\ell_i=(1-zh_i)^{-1}$ and
+$K^1_{i:}=\ell_i K^0_{i:}$. Toggling $l$ changes $K_{ij}$ by a term bounded by $C|z||K_{il}K_{lj}|$, using the current matrix on the right in either state.
+
+Here are details of the moment argument. For even $m\ge4$ and complex scalar $X$ on the cube use
+\begin{equation}\label{eq:lp}
+ \E|X-\E X|^m\le C_m\E\left(\sum_l|\Delta_l X|^2\right)^{m/2},
+\end{equation}
+where $\Delta_l$ toggles bit $l$. For completeness, tensorized variance gives the case $m=2$. For centered $X$ apply it to $|X|^{m/2}$. The squared difference is bounded by $C_m|\Delta_l X|^2(|X|^{m-2}+|X^{(l)}|^{m-2})$. Exchange the bit at bounded probability cost and apply H\"older. With $A_0=\|X\|_m$ and $B_0=\|(\sum|\Delta_lX|^2)^{1/2}\|_m$ this gives $A_0^m\le\|X\|_{m/2}^m+C_m B_0^2 A_0^{m-2}$. Interpolate between $2$ and $m$ and use the variance bound to obtain \eqref{eq:lp}.
+
+Write
+\[
+ X_m^m=\sum_{i\ne j}\E|K_{ij}|^m,\qquad
+ Y_m^m=\sum_i\E|h_i-h|^m,\qquad
+ d_m=n^{-1/2+o(1)}N^{2/m},
+\]
+taking in $d_m$ an upper bound for the centered entry size times $N^{2/m}$. By \eqref{eq:lp},
+\begin{equation}\label{eq:fluct}
+ \left(\sum_{i\ne j}\E|K_{ij}-\E K_{ij}|^m\right)^{1/m}
+ +\left(\sum_i\E|h_i-\E h_i|^m\right)^{1/m}
+ \le C_m |z| X_m .
+\end{equation}
+Indeed for $i\ne j$ separate $l=i$ and bound
+$(\sum_{l\ne i}|K_{il}K_{lj}|^2)^{m/2}\le C_m\sum_{l\ne i}|K_{il}|^m|K_{lj}|^2$
+by weighted Jensen and the column square bound. The $l=i$ term contributes at most $C_m|K_{ij}|^m$. Sum over $j$ using the row square bound. For $h_i$ the toggle $l=i$ is absent, and the same argument with $j=i$ and conditioning $M_i=0$ applies.
+
+For the means, use $\|\cdot\|_{S_m}$ for the unnormalized Schatten norm. Conditioning each row on its own bit gives
+\[
+ \E[(M-\lambda I)K]_{i:}=
+ p(1-\lambda)\E[(\ell_i-\ell)K^0_{i:}].
+\]
+Stacking the rows $K^0_{i:}$ of the different forced matrices gives a bounded operator, since each is the current row scaled by $1$ or $1/\ell_i$. The ideal property and Jensen give a Schatten bound $C|z|Y_m$ on this mean. Indeed $\|\Diag(v)X\|_{S_m}\le\|v\|_{\ell_m}\|X\|$, and $|\ell_i-\ell|\le C|z||h_i-h|$. Thus $K=H+zHMK$ yields
+\[
+ \left\|\E K-\frac{H}{1-z\lambda}\right\|_{S_m}
+ \le C|z|^2 Y_m.
+\]
+The entry $\ell_m$ norm is bounded by the Schatten norm for $m\ge2$, by applying convexity to the column lengths. The diagonal of $\E K$ equals $\E[h_i(1-p+p\ell_i)]$. Subtract $h(1-p+p\ell)$, use \eqref{eq:scalar}, and bound the contribution of $\ell_i-\ell$ by $C|z|Y_m$ in $\ell_m$. In detail, with $m_0=1-p+p\ell$,
+\[
+ m_0(\E h_i-h)=(\E K)_{ii}-\frac{\rho}{1-z\lambda}
+                       -p\E[h_i(\ell_i-\ell)] .
+\]
+The first difference has vector $\ell_m$ norm at most $C d_m+C|z|^2 Y_m$. The off-diagonal entries of $\E K$ satisfy the same norm bound. Together with \eqref{eq:fluct} this gives
+\[
+ X_m+Y_m\le C_m d_m+C_m |z|(X_m+Y_m).
+\]
+Fix $m=256$ and then a small fixed circle where the last term is absorbed. Markov at $n^{-1/4}$ costs at most $n^{-m/4+4+o(1)}$. Use $O(n^2)$ equally spaced nodes and all masks within two toggles, at cost $O(n^6)$. Derivatives are bounded on this circle. The relations $F=M+zMKM$, $A=I+zKM$ and \eqref{eq:scalar} give the desired initial control there. Use the gap for masks within three toggles so that every forced state is covered. On this event all the indicated analytic functions are bounded on the disk of radius $R$. The three-circles theorem applied entrywise to the differences gives a fixed power saving on any fixed intermediate circle of radius $R_*\in(1,R)$, and hence inside it.
+\end{proof}
+
+\subsection{The deterministic second moment}\label{sec:second}
+Fix $|z|=R_*$. All bounds are uniform on this circle. We use $O_\op(n^{-\delta})$ for operator errors and may decrease the fixed positive exponent $\delta$ between estimates. Put $Y=FDF^*$, $y=\diag(\E Y)$. Here $\diag$ extracts a vector and $\Diag$ builds a diagonal matrix. We claim
+\begin{equation}\label{eq:Y}
+ \E F=f+O_\op(n^{-\delta}),\qquad
+ \E Y=f D f^*+\frac{1-p}{p^2|\ell|^2}\,f\Diag(y) f^*
+            +O_\op(n^{-1-\delta}).
+\end{equation}
+We give details because summing entrywise errors here could lose a factor of $N$.
+
+In the following conditional row computations one can discard failures of Lemma~\ref{lem:entry} or of the simultaneous gap at a cost $O_\op(n^{-10})$. More precisely, restrict a forced pair to the event that both masks have the gap and the stated bounds, setting both rows to zero otherwise. Each marginal differs in expectation by at most $O(n^{-30})$ in row norm from its original bounded expression, and the stacked error costs at most $\sqrt N$ times this. For comparisons involving several stacks use the common good event, with the same negligible cost. On that event the stack of $a_i$ is a bounded diagonal rescaling of $A$. The stack of $a_i D (F^0)^*$ has norm $O(\|D\|)$, since replacing $F^0$ by the current $F$ changes those rows only by bounded multiples of $\|D\|$ times $\bar a_i$ by \eqref{eq:rank}.
+
+As $F=MA$, conditioning gives
+$\E(F-\lambda A)_{i:}=p(1-\lambda)\E[(\ell_i-\ell)a_i]$
+up to the discarded error. Hence $\E F-\lambda(I+zH\E F)=O_\op(n^{-\delta})$, proving the first formula.
+For the second, \eqref{eq:rank} yields
+\[
+ Y^1_{i:}=\ell_i a_i D(F^0)^*+Y^1_{ii}\bar a_i,\qquad
+ Y^1_{ii}=|\ell_i|^2 a_i D a_i^* .
+\]
+At an absent bit the $i$th row of $A D F^*$ is $a_iD(F^0)^*$. Subtracting $\lambda A D F^*$ costs only $O_\op(n^{-1-\delta})$ on the first term after averaging, because $p(1-\lambda)\ell=(1-p)\lambda$. Thus
+\begin{equation}\label{eq:firstrow}
+ \E(Y-\lambda ADF^*)_{i:}
+ =p(1-\lambda)\E[Y^1_{ii}\bar a_i]+\text{error}_{i:}.
+\end{equation}
+
+To factor the product, we show uniformly in $i$ that
+$\operatorname{Var}(Y^1_{ii})\le n^{-2-2\delta}$, possibly with smaller $\delta$. Keep $i$ present and toggle $j\ne i$. Then
+$\Delta_j F=c_j A_{j:}^\top A_{j:}$ with $|c_j|\le C$ by \eqref{eq:rank}. Hence
+\[
+ |\Delta_j Y_{ii}|\le C|A_{ji}|\, |(A D F^*)_{ji}|
+     +C\|D\||A_{ji}|^2 .
+\]
+Squaring and summing uses the off-diagonal maximum from Lemma~\ref{lem:entry} and bounded column norms of $A$ and $ADF^*/\|D\|$ when $D\ne0$. On failures use $O(N\|D\|^2)$ for the truncated resolvents. Tensorized variance proves the estimate. For unit $x,v$, Cauchy--Schwarz bounds the centered part of the expected stack tested against them by
+\[
+ \left(\sum_i|x_i|^2\operatorname{Var}(Y^1_{ii})\right)^{1/2}
+ \left(\E\sum_i |\bar a_i v|^2\right)^{1/2}=O(n^{-1-\delta}).
+\]
+Here the $a_i$ may be set to zero for invalid pairs, and the bounded stack estimate holds in mean square as well. Now $\E Y^1_{ii}=y_i/p$ and the stack of $\E a_i$ is $f/(p\ell)+O_\op(n^{-\delta})$ by the first formula. Substitute into \eqref{eq:firstrow} and use $ADF^*=DF^*+zHY$. At matrix level the resulting equation is
+\[
+ (I-z\lambda H)\E Y=
+ \lambda D f^*+\frac{1-\lambda}{p\bar\ell}\Diag(y)\overline f
+      +O_\op(n^{-1-\delta}).
+\]
+Left multiplication by $(I-z\lambda H)^{-1}$ gives \eqref{eq:Y}, since $f$ is symmetric and $(1-\lambda)/(p\bar\ell\lambda)=(1-p)/(p^2|\ell|^2)$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:weighted}]
+For vectors define $L(v)$ using absolute values. The equation concerns the nonnegative vector $y$. On taking diagonals in \eqref{eq:Y} the linear map acting on $y$ has nonnegative matrix
+\[
+ (1-p)\big|I+u(H-\rho I)\big|^{\circ 2}
+ =(1-p)\left[(1-|u|^2q^2)I+
+ |u|^2 (P^{\circ 2}\otimes Q^{\circ 2})+D_0\right],
+\]
+where squares on the left are squared entry magnitudes, and $D_0$ is diagonal of norm $O(n^{-1/2+o(1)})$. The row and column sums of $P^{\circ2},Q^{\circ2}$ are respectively the diagonals of $P,Q$, uniformly $s+O(n^{-1/2+o(1)})$. The scalar coefficient of $I$ may be negative. We therefore evaluate the diagonal equation on a maximizing line \emph{before} taking absolute values.
+
+For a fixed row $i$, the sum over output columns of the tensor term is at most
+$(s+o(1))\sum_k P_{ik}^2\sum_l y_{kl}$.
+At an input row attaining $L(y)$, the identity contributes exactly $(1-|u|^2q^2)L(y)$ and the tensor term contributes at most $|u|^2(q+o(1))L(y)$. The same computation holds at a maximizing column. The source from $d$ costs $C L(d)$ by absolute values, and the operator error costs at most $n^{-\delta}$ on each line. It follows that
+\[
+ L(y)\le C L(d)+(1-p)(1+|u|^2 q\rho+o(1))L(y)+O(n^{-\delta}).
+\]
+By \eqref{eq:contraction} this gives $L(y)\le C L(d)+O(n^{-\delta})$. Since $Bf=\lambda B$, compressing \eqref{eq:Y} by $B$ leaves only terms of the form $B\Diag(v)B$ and a small error. For $v\ge0$, the first partial trace of this term is
+$P\Diag((\sum_j Q_{jj}v_{ij})_i)P$ and has norm at most $L(v)$, and similarly for the other one. Thus $\|\pTr B\,\E Y B\|\le C L(d)+O(n^{-\delta})$.
+
+Average over the circle $z=R_*e^{it}$. In particular, writing $d\nu=dt/(2\pi)$, we have \[\int\pTr B\,\E Y B\,d\nu=\sum_{j\ge0}R_*^{2j}\pTr\,\E[\mathbf1_{\mathcal G}T_jDT_j^\top].\] On $\mathcal G$, orthogonality of powers on the circle gives a sum of positive matrices with terms $R_*^{2j}\pTr T_jDT_j^\top$. This is valid by uniform norm convergence there. Outside $\mathcal G$, $\|T_j\|\le1$ for every $j$, so that restoring each individual coefficient costs $O_K(n^{-K})$ for every fixed $K$. This proves \eqref{eq:geom}.
+\end{proof}

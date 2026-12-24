@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this work using the version information below."
+title: "The Gaussian phase transition for strongly incoherent matrix completion"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/jeff-kline/deterministic-matrix-completion"
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+license: GPL-3.0-only
+keywords:
+  - matrix completion
+  - nuclear norm
+  - phase transitions
+  - incoherence

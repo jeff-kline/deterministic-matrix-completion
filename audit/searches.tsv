@@ -1,0 +1,30 @@
+date_utc	service	query	scope_or_limit
+2026-12-24	arXiv	matrix completion (title)	200 results, newest submissions first
+2026-12-24	arXiv	matrix completion AND (phase transition OR proportional OR sharp threshold OR strong incoherence OR linear rank OR universality OR statistical dimension OR extensive rank) (abstract)	Limit 300, newest submissions first
+2026-12-24	arXiv	matrix completion AND (nuclear norm OR exact recovery OR exact matrix completion OR incoherence OR optimal sample) (abstract)	Submitted 2025-01-01 through 2026-12-24, limit 300, newest first
+2026-12-24	arXiv	(compressed sensing OR dimension reduction OR matrix recovery OR nuclear norm OR convex recovery) AND (universality OR statistical dimension OR universality laws OR sharp phase transition OR Gaussian threshold OR linear sparsity) (abstract)	Limit 300, newest submissions first
+2026-12-24	OpenAlex	"matrix completion" "nuclear norm" "phase transition"	From 2024-01-01; up to 100 works
+2026-12-24	OpenAlex	Works citing W2025223969 with search "matrix completion"	Up to 100 works per page, two pages requested
+2026-12-24	Web search	"2611.40571" Hariri	Search engine results
+2026-12-24	Web search	"2612.06537" Blanchi MANOVA	Search engine results
+2026-12-24	Web search	"Matrix completion at the Gaussian threshold" -site:hexagonmath.org	Search engine results
+2026-12-24	Web search	"matrix completion" "proportional rank" -site:hexagonmath.org	Search engine results
+2026-12-24	Web search	"matrix completion" "extensive rank" "nuclear norm"	Search engine results
+2026-12-24	Web search	"A geometric criterion for universality" "Hadamard" Kline	Search engine results
+2026-12-24	Web search	"compressed sensing" "universality" "Hadamard" Gaussian threshold linear sparsity 2026	Search engine results
+2026-12-24	Web search	"Logarithmic incoherence bounds" Blanchi	Search engine results
+2026-12-24	Web search	"Achieving Order-Optimal Matrix Completion" 2026 -site:hexagonmath.org	Search engine results
+2026-12-24	Google	"matrix completion" "phase transition" "nuclear norm" 2026	Blocked, query not performed
+2026-12-24	Google Scholar	"matrix completion" "phase transition" "nuclear norm"	Blocked, query not performed
+2026-12-24	OpenAlex	Works citing W2134332047 from 2026-01-01 with search "matrix completion"	Up to 100 works
+2026-12-24	aiXiv	matrix completion	Up to 25 results
+2026-12-24	Zenodo	matrix completion	First 25 results
+2026-12-24	GitHub code	Candes Tao "strong incoherence" "matrix completion"	Limit 50 results
+2026-12-24	GitHub code	"matrix completion" "gaussian threshold"	Limit 50 results
+2026-12-24	GitHub code	repo:ajt60gaibb/OpenProblemsInNLA "matrix completion"	Limit 50 results
+2026-12-24	Web search	"Matrix Completion Algorithms with Optimal Phase Transition" 2013 performance	Title follow-up
+2026-12-24	Web search	"Sharp bounds for multiple models in matrix completion" noisy rate	Title follow-up
+2026-12-24	Zenodo	title:"matrix completion"	Not performed, failed request with sort=mostrecent
+2026-12-24	GitHub repositories	matrix completion	100 results screened
+2026-12-24	GitHub repositories	nuclear norm	60 results screened
+2026-12-24	GitHub repositories	incoherence	50 results screened

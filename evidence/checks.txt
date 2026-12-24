@@ -1,0 +1,8 @@
+n=32 rank=16  all six basis pairs verified
+n=512 rank=256  all six basis pairs verified
+n=8192 rank=4096  all six basis pairs verified
+2800 exact scalar checks and 99 exact projection perturbations
+64 exact and 64 complex numerical forced-bit pairs
+204 exact interpolation maps and 2082 exact thinnings
+Equation (2) numerical illustration  t=0.45759265  b_1(1/2)=0.90541733
+40 bisections and 10000 midpoint panels  absolute moment tolerance 1e-8
