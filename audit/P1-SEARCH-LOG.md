@@ -21,7 +21,7 @@ A second search on 24 December 2026 asked what the literature says about entry s
 - [Tanner and Wei](https://doi.org/10.1137/120876459), Figures 3.3 and 3.4, are the simulations (figure numbers from the authors' preprint). At $n=80$ nuclear-norm minimization recovered lower ranks from random entries than from Gaussian measurements. Theorem 1 gives no rate, so it does not explain or bound that gap.
 - [Candès and Recht](https://arxiv.org/abs/0805.4471), Section 7, also report a larger recovery region for Gaussian measurements in experiments.
 - Recht, Xu and Hassibi, [Section 4](https://pages.cs.wisc.edu/~brecht/papers/10.RecXuHas.Thresholds.pdf), say that their Gaussian comparison theorems do not apply directly to matrix completion.
-- [Dudeja, Sen and Lu](https://arxiv.org/abs/2208.02753) prove universality under spectral and entrywise conditions for regularized linear regression with random column signs. This is the closest antecedent found for the use of such bounds in Section 2. It does not cover entry sampling of a matrix.
+- [Dudeja, Sen and Lu](https://arxiv.org/abs/2208.02753) prove universality under spectral and entrywise conditions for linear regression with a separable convex penalty and random column signs. This is the closest antecedent found for the use of such bounds in Section 2. It does not cover entry sampling of a matrix.
 - Kline's predecessor paper is the first result located that places the entry threshold at the Gaussian one. It does so for random singular frames and states that deterministic incoherent matrices are not treated. The present paper adds the fixed matrices.
 
 ## Searches
