@@ -1,4 +1,4 @@
-# The Gaussian phase transition for strongly incoherent matrix completion
+# The sharp threshold for nuclear-norm completion of strongly incoherent matrices
 
 Jeffery Kline
 
@@ -67,7 +67,7 @@ AI assisted the derivations, the computer verification, the literature search an
 
 ## Citation
 
-Jeffery Kline, *The Gaussian phase transition for strongly incoherent matrix completion*, v1.0.0 release candidate, 2026. Identify the Git commit used until a permanent archive is available. [Citation metadata](CITATION.cff)
+Jeffery Kline, *The sharp threshold for nuclear-norm completion of strongly incoherent matrices*, v1.0.0 release candidate, 2026. Identify the Git commit used until a permanent archive is available. [Citation metadata](CITATION.cff)
 
 ## License
 

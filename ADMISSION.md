@@ -2,7 +2,7 @@
 
 **Current verdict: NOT YET ADMITTED.** Version 1.0.0 release candidate. Prepared 24 December 2026 by Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority.
 
-## The Gaussian phase transition for strongly incoherent matrix completion
+## The sharp threshold for nuclear-norm completion of strongly incoherent matrices
 
 | Gate | Status | Evidence and limits |
 |---|---|---|
