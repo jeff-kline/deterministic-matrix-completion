@@ -39,3 +39,19 @@ date_utc	service	query	scope_or_limit
 2026-12-24	Semantic Scholar	works citing arXiv 1303.6672	Not performed, HTTP 429 on three attempts
 2026-12-24	OpenAlex	works citing Amelunxen et al. since 2024, matrix completion	31 results
 2026-12-24	Semantic Scholar and OpenAlex	works citing DOI 10.5281/zenodo.25587756	Not performed, record not indexed
+2026-12-24	OpenAlex	works citing W2025223969, no topic filter	575 of 575 listed, every title read, one record without a title
+2026-12-24	Semantic Scholar	works citing arXiv 1303.6672	Not performed, HTTP 429 on repeated attempts
+2026-12-24	DataCite and OpenCitations	works citing DOI 10.5281/zenodo.25587756	None listed
+2026-12-24	Semantic Scholar and OpenAlex	works citing DOI 10.5281/zenodo.25587756	Not performed, record not indexed
+2026-12-24	arXiv	"matrix completion" (all fields)	60 newest, every title read
+2026-12-24	arXiv	"nuclear norm" threshold; "strong incoherence"; "statistical dimension" sampling; universality "low-rank" recovery; MANOVA deterministic	40, 29, 14, 27, 5 results, every title read
+2026-12-24	Hexagon	works catalogue, newest 100	Titles and abstracts, 16:53 to 21:08 UTC
+2026-12-24	Hexagon	bibliographies of 60 works from 18:25 to 21:08 UTC	1012 entries searched for seven identifiers
+2026-12-24	aiXiv	matrix completion	25 results
+2026-12-24	Zenodo	"matrix completion" with threshold, incoherent or "nuclear norm"	15 results
+2026-12-24	zbMATH Open	"matrix completion" "nuclear norm" threshold	3 results
+2026-12-24	dblp	matrix completion threshold	Not performed, browser check returned
+2026-12-24	GitHub code	"matrix completion" "nuclear norm" incoherence; Candes Tao "strong incoherence"; "matrix completion" "statistical dimension"; "matrix completion" "proportional rank"; "nuclear norm" "Gaussian threshold"; "phase transition at a different location"	First 18 results each; none for the last
+2026-12-24	GitHub repositories	matrix completion threshold; matrix completion incoherence; nuclear norm recovery; matrix completion universality; nuclear norm phase transition	Up to 30 results each
+2026-12-24	Web search	sharp nuclear-norm threshold for incoherent matrices; entry sampling and Gaussian universality; strong incoherence and statistical dimension; Donoho Gavish Montanari entry-wise measurements; MANOVA edge for deterministic projections	5 queries, about 10 links each
+2026-12-24	Google and Google Scholar	none	Not performed, robots.txt disallows automated search
