@@ -4,7 +4,7 @@
 
 ## What was examined
 
-Two fresh AI contexts first received the theorem statements and definitions without the proofs. Both submitted initial objections and possible tests before receiving the draft. One then examined the entire proof, the other concentrated on Sections 3 and 4. They worked separately through their first reports. They used the same model family and may share errors. The subsequent comparison of findings and the check of the revision were informed reviews.
+Two fresh AI contexts first received the theorem statements and definitions without the proofs. Both submitted initial objections and possible tests before receiving the draft. One then examined the entire proof, the other concentrated on Sections 3 and 4. They worked separately through their first reports. These two used the same model family and may share errors. The subsequent comparison of findings and the check of the revision were informed reviews.
 
 The full examination traced both main conclusions from their hypotheses. The focused examination checked the rank-one formulas, analytic estimates for the inverse, weighted partial traces and the transfer to weights derived from the same mask. Both examined the relevant source statements. They accepted the external theorems as inputs. The focused examination identified a material restriction on Proposition 8.
 
@@ -20,6 +20,10 @@ The full examination traced both main conclusions from their hypotheses. The foc
 
 **Revision check.** Projection, the odd polynomial in the singular values and marking the endpoints preserve the finite path representation. The first part of Section 4 holds the truncation length fixed and obtains a coefficient independent of that length and of the chosen pilot. The tail estimate can depend on the pilot. It is sent to zero for each fixed pilot before the error tolerance decreases. The focused reader rechecked that order of limits and the use of the revised propositions. The assembled document was compared to the corrected sources. The subsequent changes concern the opening, date, text extraction, PDF bookmarks and AI disclosure.
 
+## Second review
+
+A later [line-by-line review](PROOF-REVIEW-2.md) by an AI system from a different model family rederived the steps of Sections 2–5 and the appendix. It found no gap or error in the proofs, given the cited external results. It led to added credit for earlier work on entry sampling and to a self-contained statement of Proposition 6. The table there gives the extent of each check.
+
 ## A route through the proof
 
 1. For the lower bound, compare the finite computations in Section 2 to [Kline, Sections 2–3](https://doi.org/10.5281/zenodo.25587756). A strictly positive limiting residual rules out a correction in the operator ball. For the upper bound, a vanishing normalized residual alone gives no exact certificate.
@@ -29,4 +33,4 @@ The full examination traced both main conclusions from their hypotheses. The foc
 
 ## Evidence and limits
 
-The [reproducible checks](../VERIFICATION.md) cover finite algebra, example matrices and the numerical illustration. The [prior-work record](P1-SEARCH-LOG.md) gives the search scope. A separate AI reader compared the assembled abstract, README, theorems, examples and attribution with the cited predecessor. A visual check covered all 16 pages, and GitHub's Markdown renderer preserved the 30 inline and two display expressions. These checks cannot certify the asymptotic proof. In particular, the transfer of the finite path calculations and the uniform estimates for the inverse deserve further expert scrutiny.
+The [reproducible checks](../VERIFICATION.md) cover finite algebra, example matrices and the numerical illustration. The [prior-work record](P1-SEARCH-LOG.md) gives the search scope. For the version at `d31e37a`, a separate AI reader compared the assembled abstract, README, theorems, examples and attribution with the cited predecessor. For that version, a visual check covered all 16 pages, and GitHub's Markdown renderer preserved the 30 inline and two display expressions. These checks cannot certify the asymptotic proof. In particular, the transfer of the finite path calculations and the uniform estimates for the inverse deserve further expert scrutiny.

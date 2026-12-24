@@ -28,3 +28,14 @@ date_utc	service	query	scope_or_limit
 2026-12-24	GitHub repositories	matrix completion	100 results screened
 2026-12-24	GitHub repositories	nuclear norm	60 results screened
 2026-12-24	GitHub repositories	incoherence	50 results screened
+2026-12-24	Web search	entry sampling versus Gaussian threshold, universality, fixed incoherent matrices (12 queries)	About 10 links each, screened by title and snippet
+2026-12-24	Hexagon	December 2026 listing, pages 1-30	7062 distinct titles screened, titles only
+2026-12-24	aiXiv	matrix completion; nuclear norm phase transition; phase transition convex recovery; incoherent matrix completion; MANOVA; random paving; nuclear norm universality; deterministic singular vectors	25, 7, 9, 0, 0, 1, 0, 25 results
+2026-12-24	Zenodo	matrix completion and threshold (2 queries); universality and nuclear norm (2 queries)	First 10 results each screened
+2026-12-24	GitHub repositories	matrix completion phase transition; matrix completion Gaussian threshold; strong incoherence nuclear norm; nuclear norm universality; matrix completion universality Gaussian; MANOVA incoherent edge	1 result, the predecessor; none for the others
+2026-12-24	GitHub code	matrix completion with statistical dimension and incoherent	10 results shown
+2026-12-24	arXiv	ten queries on completion, nuclear norm, universality, MANOVA and dual certificates	15, 1, 0, 2, 5, 20, 1, 19, 15 results, and the newest 60 abstract matches
+2026-12-24	Semantic Scholar	works citing arXiv 0903.1476	First 1000, filtered by title from 2025
+2026-12-24	Semantic Scholar	works citing arXiv 1303.6672	Not performed, HTTP 429 on three attempts
+2026-12-24	OpenAlex	works citing Amelunxen et al. since 2024, matrix completion	31 results
+2026-12-24	Semantic Scholar and OpenAlex	works citing DOI 10.5281/zenodo.25587756	Not performed, record not indexed
