@@ -1,0 +1,42 @@
+"""Compare declaration statements of a Lean tree with a frozen copy.
+
+Usage: compare_statements.py FROZEN_LEAN_DIR CURRENT_LEAN_DIR [FILE ...]
+For each frozen file, every `theorem`/`lemma` statement (text up to `:=`) and every `def`/`structure`/
+`abbrev`/`instance` in full (text up to the next declaration) must appear unchanged (whitespace-normalized,
+comments removed) in the current file. Proof bodies may change. Exits 1 on any difference."""
+import re, sys, pathlib
+
+DECL = re.compile(r'^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*(theorem|lemma|def|structure|abbrev|instance|class)\s+([^\s:({\[]+)', re.M)
+
+def strip_comments(s):
+    s = re.sub(r'/-.*?-/', '', s, flags=re.S)
+    return re.sub(r'--[^\n]*', '', s)
+
+def decls(text):
+    text = strip_comments(text)
+    out = {}
+    ms = list(DECL.finditer(text))
+    for k, m in enumerate(ms):
+        end = ms[k + 1].start() if k + 1 < len(ms) else len(text)
+        body = text[m.start():end]
+        body = re.split(r'^(?:end\b|namespace\b|section\b|open\b|variable\b)', body, flags=re.M)[0]
+        if m.group(1) in ('theorem', 'lemma'):
+            body = body.split(':=', 1)[0]
+        out[m.group(2)] = ' '.join(body.split())
+    return out
+
+frozen, current = map(pathlib.Path, sys.argv[1:3])
+files = sys.argv[3:] or [str(p.relative_to(frozen)) for p in frozen.rglob('*.lean')]
+bad = 0
+for f in sorted(files):
+    a = decls((frozen / f).read_text())
+    cp = current / f
+    b = decls(cp.read_text()) if cp.exists() else {}
+    for name, sig in a.items():
+        if name not in b:
+            print(f'MISSING {f}: {name}'); bad += 1
+        elif b[name] != sig:
+            print(f'CHANGED {f}: {name}\n  frozen:  {sig[:300]}\n  current: {b[name][:300]}'); bad += 1
+    print(f'{f}: {len(a)} frozen declarations checked')
+print('RESULT: ' + ('FAIL' if bad else 'MATCH') + f' ({bad} differences)')
+sys.exit(1 if bad else 0)
