@@ -42,9 +42,9 @@ theorem pTr_vec {R : Type*} [CommSemiring R] (x y : N × N' → R) :
     pTr₂ (vecMulVec x y) = (reshape x)ᵀ * reshape y := by
   refine ⟨?_, ?_⟩
   · ext i i'
-    simp [pTr₁, reshape, vecMulVec_apply, mul_apply]
+    simp [pTr₁, reshape, vecMulVec_apply, Matrix.mul_apply]
   · ext j j'
-    simp [pTr₂, reshape, vecMulVec_apply, mul_apply]
+    simp [pTr₂, reshape, vecMulVec_apply, Matrix.mul_apply]
 
 omit [DecidableEq N] [DecidableEq N'] [Fintype N] in
 /-- The first partial trace is a sum of principal submatrices. -/
@@ -79,10 +79,10 @@ theorem b_norm_submatrix_le {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m] [Decida
   set E : Matrix n m 𝕜 := (1 : Matrix n n 𝕜).submatrix id e with hE
   have h1 : Eᴴ * X * E = X.submatrix e e := by
     ext i i'
-    simp [hE, mul_apply, one_apply, apply_ite (star : 𝕜 → 𝕜)]
+    simp [hE, Matrix.mul_apply, Matrix.one_apply, apply_ite (star : 𝕜 → 𝕜)]
   have h2 : Eᴴ * E = 1 := by
     ext i i'
-    simp [hE, mul_apply, one_apply, apply_ite (star : 𝕜 → 𝕜), he.eq_iff, eq_comm]
+    simp [hE, Matrix.mul_apply, Matrix.one_apply, apply_ite (star : 𝕜 → 𝕜), he.eq_iff, eq_comm]
   have hE1 : ‖E‖ ≤ 1 := by
     have h3 : ‖(1 : Matrix m m 𝕜)‖ ≤ 1 := b_norm_proj_le 1 conjTranspose_one (Matrix.one_mul 1)
     rw [← h2, l2_opNorm_conjTranspose_mul_self] at h3
@@ -116,17 +116,17 @@ theorem pTr₁_compress_diagonal {R : Type*} [CommSemiring R] (P : Matrix N N R)
       = P * diagonal (fun i => ∑ j, Q j j * v (i, j)) * P := by
   have hQ' : ∀ b, ∑ j, Q j b * Q b j = Q b b := fun b =>
     calc ∑ j, Q j b * Q b j = (Q * Q) b b := by
-          rw [mul_apply]
+          rw [Matrix.mul_apply]
           exact Finset.sum_congr rfl fun j _ => mul_comm _ _
       _ = Q b b := by rw [hQ]
   ext i i'
   have h : ∀ j, ((P ⊗ₖ Q) * diagonal v * (P ⊗ₖ Q)) (i, j) (i', j)
       = ∑ a, ∑ b, P i a * Q j b * v (a, b) * (P a i' * Q b j) := fun j => by
-    rw [mul_apply, Fintype.sum_prod_type]
-    simp only [mul_diagonal, kroneckerMap_apply]
-  simp only [pTr₁, of_apply]
-  rw [mul_apply]
-  simp only [mul_diagonal, h]
+    rw [Matrix.mul_apply, Fintype.sum_prod_type]
+    simp only [Matrix.mul_diagonal, kroneckerMap_apply]
+  simp only [pTr₁, Matrix.of_apply]
+  rw [Matrix.mul_apply]
+  simp only [Matrix.mul_diagonal, h]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Finset.sum_comm, Finset.mul_sum, Finset.sum_mul]
@@ -146,17 +146,17 @@ theorem pTr₂_compress_diagonal {R : Type*} [CommSemiring R] (P : Matrix N N R)
       = Q * diagonal (fun j => ∑ i, P i i * v (i, j)) * Q := by
   have hP' : ∀ a, ∑ i, P i a * P a i = P a a := fun a =>
     calc ∑ i, P i a * P a i = (P * P) a a := by
-          rw [mul_apply]
+          rw [Matrix.mul_apply]
           exact Finset.sum_congr rfl fun i _ => mul_comm _ _
       _ = P a a := by rw [hP]
   ext j j'
   have h : ∀ i, ((P ⊗ₖ Q) * diagonal v * (P ⊗ₖ Q)) (i, j) (i, j')
       = ∑ b, ∑ a, P i a * Q j b * v (a, b) * (P a i * Q b j') := fun i => by
-    rw [mul_apply, Fintype.sum_prod_type_right]
-    simp only [mul_diagonal, kroneckerMap_apply]
-  simp only [pTr₂, of_apply]
-  rw [mul_apply]
-  simp only [mul_diagonal, h]
+    rw [Matrix.mul_apply, Fintype.sum_prod_type_right]
+    simp only [Matrix.mul_diagonal, kroneckerMap_apply]
+  simp only [pTr₂, Matrix.of_apply]
+  rw [Matrix.mul_apply]
+  simp only [Matrix.mul_diagonal, h]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [Finset.sum_comm, Finset.mul_sum, Finset.sum_mul]

@@ -356,7 +356,7 @@ theorem weighted_instance :
     fin_cases i <;> fin_cases j <;> simp [halfProj]
   have hm : halfProj * halfProj = halfProj := by
     ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [halfProj, mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> norm_num [halfProj, Matrix.mul_apply, Fin.sum_univ_two]
   have hd : ∀ i, halfProj i i = 1 / 2 := by
     intro i
     fin_cases i <;> simp [halfProj]

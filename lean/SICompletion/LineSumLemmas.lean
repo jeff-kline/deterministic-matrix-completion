@@ -50,7 +50,7 @@ theorem b_sum_sq_col (P : Matrix m m ℝ) (hs : Pᵀ = P) (hP : P * P = P) (k : 
     ∑ i, P i k ^ 2 = P k k := by
   have h : ∀ a b, P a b = P b a := fun a b => congrFun (congrFun hs b) a
   calc ∑ i, P i k ^ 2 = (P * P) k k := by
-        rw [mul_apply]
+        rw [Matrix.mul_apply]
         exact Finset.sum_congr rfl fun i _ => by rw [h k i, sq]
     _ = P k k := by rw [hP]
 
@@ -144,10 +144,10 @@ end Kernel
 theorem b_sandwich_diag {m : Type*} [Fintype m] [DecidableEq m] (f : Matrix m m ℂ) (v : m → ℝ)
     (x : m) : (f * diagonal (fun i => (v i : ℂ)) * fᴴ) x x
       = ((∑ x', ‖f x x'‖ ^ 2 * v x' : ℝ) : ℂ) := by
-  rw [mul_apply, Complex.ofReal_sum]
+  rw [Matrix.mul_apply, Complex.ofReal_sum]
   refine Finset.sum_congr rfl fun x' _ => ?_
   have h : f x x' * star (f x x') = (‖f x x'‖ : ℂ) ^ 2 := Complex.mul_conj' (f x x')
-  rw [mul_diagonal, conjTranspose_apply, Complex.ofReal_mul, Complex.ofReal_pow, ← h]
+  rw [Matrix.mul_diagonal, Matrix.conjTranspose_apply, Complex.ofReal_mul, Complex.ofReal_pow, ← h]
   ring
 
 section PartialTraceLinear
