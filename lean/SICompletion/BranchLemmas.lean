@@ -38,7 +38,7 @@ theorem s_branch_real (p q q₁ s t₀ m r : ℝ) (hp : 0 < p) (hp1 : p < 1) (hq
   have h1q1 : 0 < 1 - q₁ := by linarith
   have hs0 : 0 < s := by linarith
   have hs1 : 0 < s - 1 := by linarith
-  have hsq : s < s ^ 2 := by nlinarith
+  have hsq : s < s ^ 2 := lt_self_pow₀ hs one_lt_two
   have ht0 : 0 < t₀ := by linarith
   have htpos : 0 < t := by linarith
   have hr0 : 0 < r := by
@@ -67,34 +67,41 @@ theorem s_branch_real (p q q₁ s t₀ m r : ℝ) (hp : 0 < p) (hp1 : p < 1) (hq
   have hm2 : m ≤ p * (1 - q) * (1 + t - 2 * s) := by
     rw [hm]
     refine (min_le_right _ _).trans ?_
-    exact mul_le_mul hle (by nlinarith) (sq_nonneg _) (mul_nonneg hp.le h1q.le)
+    exact mul_le_mul hle (by nlinarith only [hs2, ht]) (sq_nonneg _) (mul_nonneg hp.le h1q.le)
   have hm0 : 0 ≤ m := by
     rw [hm]
     exact le_min
       (div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hp.le h1q1.le) hs1.le) (by linarith)) hs0.le)
       (mul_nonneg (mul_nonneg hp.le h1q1.le) (sq_nonneg _))
   have hγ : 0 < p * (1 - q) * (1 + t - 2 * s) :=
-    mul_pos (mul_pos hp h1q) (by nlinarith [pow_pos hs1 2])
+    mul_pos (mul_pos hp h1q) (by nlinarith only [pow_pos hs1 2, hs2, ht])
   have hb0 : 0 ≤ p * q + (1 - p) * (1 - q) :=
     add_nonneg (mul_nonneg hp.le hq0.le) (mul_nonneg h1p.le h1q.le)
   have hc0 : 0 ≤ (1 - p) * (1 - q) * q := mul_nonneg (mul_nonneg h1p.le h1q.le) hq0.le
   refine ⟨?_, ?_, ?_, ?_⟩
   · have hf : p + (p * q + (1 - p) * (1 - q)) * r + (1 - p) * (1 - q) * q * r ^ 2
         ≤ r * (1 - m) := by
-      nlinarith [mul_le_mul_of_nonneg_left hm1 hr0.le]
+      rw [mul_sub, mul_one]
+      linarith only [e1, mul_le_mul_of_nonneg_left hm1 hr0.le]
     refine (mul_le_mul_of_nonneg_left hf (by linarith)).trans ?_
-    nlinarith [mul_nonneg hr0.le (sq_nonneg m)]
+    nlinarith only [mul_nonneg hr0.le (sq_nonneg m)]
   · have hk : 0 ≤ p * q + (1 - p) * (1 - q) + 2 * ((1 - p) * (1 - q) * q) * r :=
       add_nonneg hb0 (mul_nonneg (mul_nonneg zero_le_two hc0) hr0.le)
     have hk' : p * q + (1 - p) * (1 - q) + 2 * ((1 - p) * (1 - q) * q) * r
         = 1 - p * (1 - q) * (1 + t - 2 * s) := by linarith
     rw [hk'] at hk ⊢
     refine (mul_le_mul_of_nonneg_right (add_le_add le_rfl hm2) hk).trans_lt ?_
-    nlinarith [mul_pos hγ hγ]
+    generalize p * (1 - q) * (1 + t - 2 * s) = γ at hγ ⊢
+    have e : (1 + γ) * (1 - γ) = 1 - γ * γ := by ring
+    rw [e]
+    exact sub_lt_self 1 (mul_pos hγ hγ)
   · have h : p * s ^ 2 / t ≤ p * s ^ 2 / t₀ :=
       div_le_div_of_nonneg_left (mul_nonneg hp.le (sq_nonneg s)) ht0 ht
     have h' : p * s ^ 2 / t₀ = p * (s ^ 2 / t₀) := mul_div_assoc _ _ _
-    nlinarith
+    have e5 : (1 - p) * (1 + r ^ 2 * q * (1 - q))
+        = 1 - p + (1 - p) * q * (1 - q) * r ^ 2 := by ring
+    rw [e5, e3]
+    linarith only [h, h']
   · rw [e4]
     exact div_le_div_of_nonneg_left hs0.le ht0 ht
 

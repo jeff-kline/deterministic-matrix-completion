@@ -162,7 +162,7 @@ theorem s_hasSum_resF {ι : Type*} [Fintype ι] [DecidableEq ι] (B H : Matrix �
       _ = mask J * (1 - z • (H * mask J))⁻¹ := by
           rw [Matrix.nonsing_inv_mul_cancel_left _ _ hu1]
   have hfin := (hs.mul_left B).mul_right (mask J)
-  rw [mul_assoc, h2] at hfin
+  rw [mul_assoc B, h2] at hfin
   refine hfin.congr_fun fun m => ?_
   rw [smul_pow, mul_smul_comm, smul_mul_assoc, mul_assoc B ((mask J * H * mask J) ^ m), ← hk,
     ← mul_assoc]
@@ -262,7 +262,7 @@ theorem s_coeff {ι n κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype n] [Dec
       ring
     · simp only [hJ, ↓reduceIte, mul_zero]
       exact hasSum_zero
-  have : CompleteSpace (Matrix n (Finset ι × κ × ι) ℂ) := FiniteDimensional.complete ℂ _
+  have : CompleteSpace (Matrix n (Finset ι × κ × ι) ℂ) := FiniteDimensional.completeSpace ℂ _
   have main := s_cauchy_coeff (fun m => V fun J => B * mask J * (H * mask J) ^ m)
     (fun z => V fun J => B * resF H z J) (R + η) R (Real.sqrt C) hR (by linarith) hsum hW j
   rw [hnorm fun J => B * mask J * (H * mask J) ^ j, pow_mul', ← mul_pow]

@@ -128,13 +128,13 @@ theorem uniform_branch (p q₀ q₁ : ℝ) (hp : 0 < p) (hpq : p < q₀) (h01 : 
   have h1q1 : 0 < 1 - q₁ := by linarith
   obtain ⟨t₀, ht₀⟩ : ∃ t, t = q₀ * (1 - p) / (p * (1 - q₀)) := ⟨_, rfl⟩
   have ht1 : 1 < t₀ := by
-    rw [ht₀, lt_div_iff₀ (mul_pos hp h1q0)]; nlinarith
+    rw [ht₀, lt_div_iff₀ (mul_pos hp h1q0)]; nlinarith only [hpq]
   obtain ⟨s, hs1, hs2⟩ : ∃ s : ℝ, 1 < s ∧ s ^ 2 < t₀ := by
     refine ⟨Real.sqrt ((1 + t₀) / 2), ?_, ?_⟩
     · rw [Real.lt_sqrt zero_le_one]; linarith
     · rw [Real.sq_sqrt (by linarith)]; linarith
   have hs0 : 0 < s := by linarith
-  have hst : s < t₀ := by nlinarith
+  have hst : s < t₀ := by nlinarith only [hs1, hs2]
   have ht0 : 0 < t₀ := by linarith
   obtain ⟨m, hm⟩ : ∃ m, m = min (p * (1 - q₁) * (s - 1) * (t₀ - s) / s)
       (p * (1 - q₁) * (s - 1) ^ 2) := ⟨_, rfl⟩
@@ -245,7 +245,7 @@ theorem uniform_branch (p q₀ q₁ : ℝ) (hp : 0 < p) (hpq : p < q₀) (h01 : 
           mul_le_mul (mul_le_mul_of_nonneg_right hz (norm_nonneg _)) hqu (norm_nonneg _)
             (mul_nonneg (by linarith) (norm_nonneg _))
     rw [hδ₃, div_le_iff₀ hden3]
-    nlinarith
+    linarith only [hlam_low, h]
   have h4 : δ₄ ≤ ‖1 - z * branchLam p q u‖ := by
     have e : (1 - z * branchLam p q u) * (1 + q * u) = 1 - (1 - (q : ℂ)) * u := by
       unfold BranchEq at heq
