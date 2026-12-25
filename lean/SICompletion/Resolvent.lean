@@ -114,7 +114,7 @@ theorem forced_bit (H : Matrix ι ι ℂ) (hH : Hᵀ = H) (z : ℂ) (J : Finset 
       intro k
       rw [Matrix.sub_apply, Matrix.smul_apply, mask, Matrix.mul_diagonal]
       simp [hi]
-    have h : (resA H z J * (1 - z • (H * mask J))) i i = (resA H z J * 1) i i := by
+    have h : (resA H z J * (1 - z • (H * mask J))) i i = (resA H z J * (1 : Matrix ι ι ℂ)) i i := by
       rw [Matrix.mul_apply, Matrix.mul_apply]
       exact Finset.sum_congr rfl fun k _ => by rw [hcol k]
     rw [hA₀, Matrix.mul_one, Matrix.one_apply_eq] at h
@@ -312,7 +312,7 @@ theorem forced_bit_second_moment (H : Matrix ι ι ℂ) (hH : Hᵀ = H) (z : ℂ
     have e : secY H z (insert i J) d i
         = (resF H z (insert i J) i ᵥ* cdiag d) ᵥ* (resF H z (insert i J))ᴴ := rfl
     rw [e, hrow, hH₁, smul_vecMul, smul_vecMul, vecMul_add, vecMul_smul, vecMul_vecMulVec,
-      smul_add, smul_smul, smul_smul, ← mul_assoc]
+      smul_add, smul_smul, smul_smul]
   have hzero : ((resA H z J i ᵥ* cdiag d) ᵥ* (resF H z J)ᴴ) i = 0 := by
     refine Finset.sum_eq_zero fun k _ => ?_
     change _ * star (resF H z J i k) = 0
