@@ -616,6 +616,8 @@ theorem prop6_instance (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (d : Fin 1 × Fin 
       ‖gapY (kronCompl P P) 1 p z d
           - mainY (fMat (kronCompl P P) p 1 0 1) p 1 d
               (fun x => (gapY (kronCompl P P) 1 p z d x x).re)‖ ≤ 0 := by
+  -- the frozen statement records `p ≤ 1`, which the computation does not need
+  have _ := hp1
   intro P
   have hH : kronCompl P P = 0 := by
     have h : kronC P P = 1 := by
