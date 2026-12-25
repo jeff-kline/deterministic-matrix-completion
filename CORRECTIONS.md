@@ -6,7 +6,7 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.0.0: release candidate prepared 24 December 2026. This version has not been released or archived.
+- 1.0.0: release candidate prepared 25 December 2026. This version has not been released or archived.
 
 ## Preservation
 

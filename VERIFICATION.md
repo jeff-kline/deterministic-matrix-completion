@@ -20,6 +20,12 @@ Run `make paper` separately after verification. It replaces `paper/main.pdf` wit
 
 The build requires `pdflatex`, `glyphtounicode.tex`, and the packages `amsmath`, `amssymb`, `amsthm`, `mathtools`, `booktabs`, `microtype`, `geometry`, `xcolor`, and `hyperref`. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts 2021.58693_2). The Makefile runs three LaTeX passes and checks the final log for undefined references, overfull boxes, and requests to rerun LaTeX.
 
+## Lean formalization
+
+Run `make lean` to build the formalization in `lean/` (Lean v4.36.0, Mathlib pinned in `lean/lake-manifest.json`) through the same script as CI, `lean/scripts/build.sh`, which fails on any warning. The target then prints the axioms of every declaration listed in `lean/SICompletionAudit.lean` and compares the report with [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt), printing a MATCH line. It needs a Lean installation and downloads the compiled Mathlib. It is separate from `make verify`.
+
+The saved report lists 67 declarations, each depending only on `propext`, `Classical.choice` and `Quot.sound`. It was taken from [GitHub Actions run 51799747306](https://github.com/jeff-kline/deterministic-matrix-completion/actions/runs/51799747306) (commit 95b6a62, branch `lean`). [Run 51800847052](https://github.com/jeff-kline/deterministic-matrix-completion/actions/runs/51800847052) (commit 502953a, which changes only comments) also passed with 67 lines. Both builds reported 0 `sorry` and 0 warnings. The Lean files here differ from commit 502953a only in the package version number and the added `lean/README.md`. The `make lean` target itself has not been run separately; CI runs the same build script and audit file.
+
 ## What the checks establish
 
 - `checks/half_rank.py` uses integer Walsh transforms to verify all six basis pairs in the half-rank construction at three finite dimensions.

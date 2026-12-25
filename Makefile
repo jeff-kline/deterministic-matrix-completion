@@ -1,8 +1,8 @@
-.PHONY: paper check verify
+.PHONY: paper check verify lean
 PDFLATEX ?= pdflatex
 SHA256 ?= $(if $(shell command -v sha256sum),sha256sum,shasum -a 256)
 export TEXINPUTS = paper/:
-export SOURCE_DATE_EPOCH = 1798133860
+export SOURCE_DATE_EPOCH = 1798220260
 export FORCE_SOURCE_DATE = 1
 export TZ = UTC
 
@@ -16,6 +16,12 @@ check:
 	@.venv/bin/python checks/half_rank.py
 	@.venv/bin/python checks/identities.py
 	@.venv/bin/python checks/threshold.py
+
+lean:
+	@mkdir -p build
+	cd lean && lake exe cache get && bash scripts/build.sh SICompletion
+	cd lean && lake env lean SICompletionAudit.lean | grep . > ../build/lean-axioms.txt
+	cmp build/lean-axioms.txt evidence/lean-axioms.txt && echo "MATCH: Lean axiom report equals evidence/lean-axioms.txt"
 
 verify: MANIFEST.sha256
 	@set -e; \

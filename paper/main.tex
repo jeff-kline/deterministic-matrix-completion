@@ -28,7 +28,7 @@
 \newcommand{\oo}{\mathrm{o}}
 \title{\vspace{-2em}\bfseries The sharp threshold for nuclear-norm completion of strongly incoherent matrices}
 \author{Jeffery Kline}
-\date{December 24, 2026}
+\date{December 25, 2026}
 \input{glyphtounicode}
 \pdfgentounicode=1
 \begin{document}
@@ -38,7 +38,7 @@ Nuclear-norm minimization is a standard convex method for filling in the missing
 
 Let $X$ be a fixed real $n\times n$ matrix of rank $k$, with $k/n\to a\in(0,1)$, that satisfies Candès and Tao's conditions with parameter $n^{o(1)}$. Roughly, its row and column spaces are spread evenly over the coordinates and are not aligned with each other at any single entry. Observe a uniformly random fraction $b$ of its entries. With probability tending to one, $X$ is the unique minimizer if $b$ is above the Gaussian threshold $b_1(a)$, and $X$ is not a minimizer if $b$ is below it. At half rank the threshold is about 90.5\% of the entries.
 
-Kline recently proved this for matrices whose sets of left and right singular vectors are independent and uniformly random. Here the matrix is fixed and only the sample is random. The main new step is a weighted estimate for the inverse of a random linear system. It lets us turn an approximate certificate of optimality into an exact one, although the certificate and the system depend on the same sample. The proof also uses a recent spectral-edge theorem of Blanchi. We also find the limit of the least operator norm of the normal part in the dual certificate equations, which crosses one at the recovery threshold.
+Kline recently proved this for matrices whose sets of left and right singular vectors are independent and uniformly random. Here the matrix is fixed and only the sample is random. The main new step is a weighted estimate for the inverse of a random linear system. It lets us turn an approximate certificate of optimality into an exact one, although the certificate and the system depend on the same sample. The proof also uses a recent spectral-edge theorem of Blanchi. We also find the limit of the least operator norm of the normal part in the dual certificate equations, which crosses one at the recovery threshold. Several deterministic steps of the proof, including the criterion for unique recovery, are formalized in Lean~4.
 \end{abstract}
 \section{The recovery problem}
 Cand\`es and Recht \cite{CR} showed that a low-rank matrix whose singular vectors are spread out can be recovered exactly, with high probability, from a large enough random subset of its entries by minimizing the nuclear norm. Cand\`es and Tao \cite{CT} brought the sample size within logarithmic factors of the minimum for matrices whose strong incoherence parameter is at most polylogarithmic in $n$. When the rank is proportional to the dimension, these sample sizes exceed the number of entries, and the guarantees say nothing.

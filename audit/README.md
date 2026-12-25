@@ -24,6 +24,10 @@ The full examination traced both main conclusions from their hypotheses. The foc
 
 A later [line-by-line review](PROOF-REVIEW-2.md) by an AI system from a different model family rederived the steps of Sections 2–5 and the appendix. It found no gap or error in the proofs, given the cited external results. It led to added credit for earlier work on entry sampling and to a self-contained statement of Proposition 6. The table there gives the extent of each check.
 
+## Lean reviews
+
+On 25 December 2026 a process-separated AI reviewer compared the 64 mathematical statements then in the audit list [with the paper](lean-fidelity.md). It found all of them true as stated and asked for ten small changes, which were made. The list now has 67 entries: these, a set-up check, and two statements about a $2\times2$ example added afterwards. A second reviewer checked [the README section, `lean/README.md`, the paper's section, the related release records and the changed Lean comments](lean-prose-check.md) against the Lean source. Neither found a must-fix item. The reviews did not examine the proof scripts, which Lean checks.
+
 ## A route through the proof
 
 1. For the lower bound, compare the finite computations in Section 2 to [Kline, Sections 2–3](https://doi.org/10.5281/zenodo.25587756). A strictly positive limiting residual rules out a correction in the operator ball. For the upper bound, a vanishing normalized residual alone gives no exact certificate.
