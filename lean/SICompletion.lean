@@ -4,3 +4,8 @@ public import SICompletion.Basic
 public import SICompletion.Certificate
 public import SICompletion.Interpolation
 public import SICompletion.Converse
+public import SICompletion.Resolvent
+public import SICompletion.BitAverage
+public import SICompletion.Scalars
+public import SICompletion.PartialTrace
+public import SICompletion.Weighted
