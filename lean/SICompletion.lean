@@ -9,3 +9,5 @@ public import SICompletion.BitAverage
 public import SICompletion.Scalars
 public import SICompletion.PartialTrace
 public import SICompletion.Weighted
+public import SICompletion.Walsh
+public import SICompletion.WalshExample
