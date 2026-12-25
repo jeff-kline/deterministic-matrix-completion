@@ -83,17 +83,20 @@ omit [Fintype N] in
 theorem a_cellMask_transpose (I : Finset (N × N)) : (cellMask I)ᵀ = cellMask I :=
   diagonal_transpose _
 
-omit [Fintype N] in
+omit [Fintype N] [DecidableEq K] in
 /-- `B` is symmetric. -/
 theorem a_cellB_transpose (U V : Matrix N K ℝ) : (cellB U V)ᵀ = cellB U V := by
   have hP : (1 - U * Uᵀ)ᵀ = 1 - U * Uᵀ := gr_proj_transpose U
   have hQ : (1 - V * Vᵀ)ᵀ = 1 - V * Vᵀ := gr_proj_transpose V
   unfold cellB
   ext c d
-  have h1 : (1 - U * Uᵀ) d.1 c.1 = (1 - U * Uᵀ) c.1 d.1 := congrFun (congrFun hP c.1) d.1
-  have h2 : (1 - V * Vᵀ) d.2 c.2 = (1 - V * Vᵀ) c.2 d.2 := congrFun (congrFun hQ c.2) d.2
+  have h1 : (1 - U * Uᵀ : Matrix N N ℝ) d.1 c.1 = (1 - U * Uᵀ : Matrix N N ℝ) c.1 d.1 :=
+    congrFun (congrFun hP c.1) d.1
+  have h2 : (1 - V * Vᵀ : Matrix N N ℝ) d.2 c.2 = (1 - V * Vᵀ : Matrix N N ℝ) c.2 d.2 :=
+    congrFun (congrFun hQ c.2) d.2
   simp only [transpose_apply, kroneckerMap_apply, h1, h2]
 
+omit [DecidableEq K] in
 /-- For `M x = x`, `x ⬝ M H M x = x ⬝ x - x ⬝ B x`. -/
 theorem a_dot_MHM (U V : Matrix N K ℝ) (I : Finset (N × N)) (x : N × N → ℝ)
     (hx : cellMask I *ᵥ x = x) :
@@ -102,6 +105,7 @@ theorem a_dot_MHM (U V : Matrix N K ℝ) (I : Finset (N × N)) (x : N × N → �
   rw [← mulVec_mulVec, ← mulVec_mulVec, hx, a_dot_sym _ (a_cellMask_transpose I), hx, cellH,
     sub_mulVec, one_mulVec, dotProduct_sub]
 
+omit [DecidableEq K] in
 /-- The erasure gap in cell coordinates. -/
 theorem a_gap (U V : Matrix N K ℝ) (I : Finset (N × N)) (g : ℝ) (hgap : ErasureGap U V (↑I) g)
     (x : N × N → ℝ) (hx : cellMask I *ᵥ x = x) :
@@ -124,6 +128,12 @@ theorem a_gap (U V : Matrix N K ℝ) (I : Finset (N × N)) (g : ℝ) (hgap : Era
     simp only [dotProduct, cellVec, Fintype.sum_prod_type]
   rw [← h1, ← h2]
   exact hgap Y hsupp
+
+/-- `B B = B`. -/
+theorem a_cellB_mul_self (U V : Matrix N K ℝ) (hU : Uᵀ * U = 1) (hV : Vᵀ * V = 1) :
+    cellB U V * cellB U V = cellB U V := by
+  unfold cellB
+  rw [← Matrix.mul_kronecker_mul, gr_proj_idem U hU, gr_proj_idem V hV]
 
 /-- On the gap event, `L` is a right inverse on the erased cells with normal range (Section 5):
 `1 - M H M` is invertible, `B L = L` and `M L = M`. The set `I` may be empty. -/
