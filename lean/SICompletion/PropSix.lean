@@ -16,7 +16,7 @@ proves from the entry estimates of Lemma 7, is a hypothesis here.
 namespace SICompletion
 
 open Matrix
-open scoped Matrix.Norms.L2Operator Kronecker
+open scoped Matrix.Norms.L2Operator Kronecker Classical
 
 noncomputable section
 
