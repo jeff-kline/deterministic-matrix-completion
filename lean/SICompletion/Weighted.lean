@@ -220,7 +220,8 @@ theorem restore_off_gap (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (hP : IsSymm
   obtain ⟨hBs, hB⟩ := s_kron_proj P Q hP.1 hP.2 hQ.1 hQ.2
   have hBn : ‖kronC P Q‖ ≤ 1 := s_norm_proj_le _ hBs hB
   have hHn : ‖kronCompl P Q‖ ≤ 1 := by
-    refine s_norm_proj_le _ ?_ (IsIdempotentElem.one_sub (show IsIdempotentElem (kronC P Q) from hB))
+    refine s_norm_proj_le _ ?_
+      (IsIdempotentElem.one_sub (show IsIdempotentElem (kronC P Q) from hB))
     rw [kronCompl, Matrix.conjTranspose_sub, Matrix.conjTranspose_one]
     exact congrArg (fun X => 1 - X) hBs
   have hT : ∀ J, ‖T J‖ ≤ ‖d‖ := fun J => s_norm_term_le _ _ hBn hHn J j d

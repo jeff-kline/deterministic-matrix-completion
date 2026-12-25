@@ -5,8 +5,8 @@ public import SICompletion.Resolvent
 /-!
 # Coefficients of vector-valued functions on a circle
 
-Cauchy's estimate for a power series with values in a Banach space, applied to a matrix square root of
-the averaged second moment, and the norm bounds for the series terms `B M (H M)^j`.
+Cauchy's estimate for a power series with values in a Banach space, applied to a matrix square root
+of the averaged second moment, and the norm bounds for the series terms `B M (H M)^j`.
 -/
 
 @[expose] public section
@@ -16,7 +16,7 @@ namespace SICompletion
 open Matrix Metric
 open scoped Matrix.Norms.L2Operator Kronecker
 
-/-- Cauchy's estimate for the coefficients of a series which converges on a disk of radius `r > R`. -/
+/-- Cauchy's estimate for the coefficients of a series converging on a disk of radius `r > R`. -/
 theorem s_cauchy_coeff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     (a : ℕ → E) (Φ : ℂ → E) (r R C : ℝ) (hR : 0 < R) (hRr : R < r)
     (hsum : ∀ z : ℂ, ‖z‖ < r → HasSum (fun k => z ^ k • a k) (Φ z))
@@ -167,7 +167,7 @@ theorem s_hasSum_resF {ι : Type*} [Fintype ι] [DecidableEq ι] (B H : Matrix �
   rw [smul_pow, mul_smul_comm, smul_mul_assoc, mul_assoc B ((mask J * H * mask J) ^ m), ← hk,
     ← mul_assoc]
 
-/-- The averaged `A D A*`, traced along `e`, is `V V*` for the matrix `V` of weighted entries of `A`. -/
+/-- The averaged `A D A*`, traced along `e`, is `V V*` for the weighted entry matrix `V` of `A`. -/
 theorem s_gram {ι n κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] (e : n → κ → ι)
     (G : Finset (Finset ι)) (w : Finset ι → ℝ) (hw : ∀ J ∈ G, 0 ≤ w J) (d : ι → ℝ)
     (hd : ∀ x, 0 ≤ d x) (A : Finset ι → Matrix ι ι ℂ) :
