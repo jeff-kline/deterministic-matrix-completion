@@ -1,6 +1,8 @@
 module
 
 public import SICompletion.Basic
+public import SICompletion.BranchLemmas
+public import SICompletion.CircleLemmas
 public import SICompletion.Certificate
 public import SICompletion.Interpolation
 public import SICompletion.Converse
