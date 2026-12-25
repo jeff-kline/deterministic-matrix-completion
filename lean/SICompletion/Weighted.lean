@@ -445,6 +445,93 @@ def prop6C₁ (p K q s κ κ' δ : ℝ) : ℝ :=
 /-- The coefficient of `n ε` in `prop6_of_approx`. -/
 def prop6C₂ (p K q δ : ℝ) : ℝ := (1 - p) * (1 + K * |1 - q|) ^ 2 / δ + 1
 
+/-- The restricted expectation as a sum over the masks with the gap. -/
+theorem b_gapE_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {E : Type*} [AddCommMonoid E]
+    [Module ℝ E] (H : Matrix ι ι ℂ) (g p : ℝ) (f : Finset ι → E) :
+    gapE H g p f = ∑ J ∈ Finset.univ.filter (fun J => HasGap H g J), bernW p J • f J := by
+  rw [gapE, bernE, Finset.sum_filter]
+  exact Finset.sum_congr rfl fun J _ => by
+    split_ifs
+    · rfl
+    · exact smul_zero _
+
+/-- The diagonal of the averaged second moment is real and nonnegative. -/
+theorem b_gapY_diag {ι : Type*} [Fintype ι] [DecidableEq ι] (H : Matrix ι ι ℂ) (g p : ℝ) (z : ℂ)
+    (d : ι → ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1) (hd : ∀ x, 0 ≤ d x) :
+    ∃ y : ι → ℝ, (∀ x, gapY H g p z d x x = (y x : ℂ)) ∧ ∀ x, 0 ≤ y x := by
+  refine ⟨fun x => ∑ J ∈ Finset.univ.filter (fun J => HasGap H g J),
+    bernW p J * ∑ x', ‖resF H z J x x'‖ ^ 2 * d x', fun x => ?_, fun x => ?_⟩
+  · rw [gapY, b_gapE_eq, Matrix.sum_apply, Complex.ofReal_sum]
+    refine Finset.sum_congr rfl fun J _ => ?_
+    rw [Matrix.smul_apply, secY, cdiag, b_sandwich_diag, Complex.real_smul, Complex.ofReal_mul]
+  · exact Finset.sum_nonneg fun J _ => mul_nonneg
+      (mul_nonneg (pow_nonneg hp _) (pow_nonneg (sub_nonneg.2 hp1) _))
+      (Finset.sum_nonneg fun x' _ => mul_nonneg (sq_nonneg _) (hd x'))
+
+/-- The bound of `weighted_second_moment_bound` is at most `prop6C₁ L(d) + prop6C₂ n ε`. -/
+theorem b_prop6_arith (p K q s κ κ' δ ε Ld n : ℝ) (ℓ u : ℂ) (hp : 0 < p) (hp1 : p ≤ 1)
+    (hδ : 0 < δ) (hℓ : ℓ ≠ 0) (hℓK : ‖ℓ‖ ≤ K) (huK : ‖u‖ ≤ K) (hε : 0 ≤ ε) (hLd : 0 ≤ Ld)
+    (hn : 0 ≤ n) (t : ℝ) (ht : t ≤ n * ε) :
+    ‖(p : ℂ) * ℓ * (1 - (1 - (q : ℂ)) * u)‖ ^ 2
+        * (Ld + (1 - p) / (p ^ 2 * ‖ℓ‖ ^ 2) * lineBound p ℓ u q s κ κ' δ ε Ld n) + t
+      ≤ prop6C₁ p K q s κ κ' δ * Ld + prop6C₂ p K q δ * (n * ε) := by
+  have hℓ' : 0 < ‖ℓ‖ := norm_pos_iff.2 hℓ
+  have hK : 0 ≤ K := (norm_nonneg _).trans hℓK
+  have h1p : 0 ≤ 1 - p := sub_nonneg.2 hp1
+  obtain ⟨m, hm⟩ : ∃ m : ℝ, m = ‖1 - (1 - (q : ℂ)) * u‖ := ⟨_, rfl⟩
+  have hm0 : 0 ≤ m := hm ▸ norm_nonneg _
+  have hmK : m ≤ 1 + K * |1 - q| := by
+    have hq : ‖1 - (q : ℂ)‖ = |1 - q| := by
+      rw [← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+    rw [hm]
+    refine (norm_sub_le _ _).trans ?_
+    rw [norm_one, norm_mul, hq, mul_comm K]
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left huK (abs_nonneg _))
+  have hα : ‖(p : ℂ) * ℓ * (1 - (1 - (q : ℂ)) * u)‖ ^ 2 = p ^ 2 * ‖ℓ‖ ^ 2 * m ^ 2 := by
+    rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg hp.le, ← hm]
+    ring
+  obtain ⟨A, hA⟩ : ∃ A : ℝ, A = max 0 (1 + κ') + K ^ 2 * (s + κ) ^ 2 := ⟨_, rfl⟩
+  have hA0 : 0 ≤ A := hA ▸ add_nonneg (le_max_left _ _) (by positivity)
+  have hLB : lineBound p ℓ u q s κ κ' δ ε Ld n ≤ (p ^ 2 * ‖ℓ‖ ^ 2 * A * Ld + n * ε) / δ := by
+    have hA' : max 0 (1 - ‖u‖ ^ 2 * q ^ 2 + κ') + ‖u‖ ^ 2 * (s + κ) ^ 2 ≤ A := by
+      rw [hA]
+      refine add_le_add (max_le_max le_rfl ?_)
+        (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) huK 2) (sq_nonneg _))
+      have := mul_nonneg (sq_nonneg ‖u‖) (sq_nonneg q)
+      linarith
+    rw [lineBound]
+    exact div_le_div_of_nonneg_right (add_le_add (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hA' (by positivity)) hLd) le_rfl) hδ.le
+  have hLB0 : 0 ≤ (p ^ 2 * ‖ℓ‖ ^ 2 * A * Ld + n * ε) / δ :=
+    div_nonneg (add_nonneg (mul_nonneg (mul_nonneg (by positivity) hA0) hLd) (mul_nonneg hn hε))
+      hδ.le
+  have hne : p ^ 2 * ‖ℓ‖ ^ 2 ≠ 0 := by positivity
+  have hcα : ∀ L : ℝ, p ^ 2 * ‖ℓ‖ ^ 2 * m ^ 2 * (Ld + (1 - p) / (p ^ 2 * ‖ℓ‖ ^ 2) * L)
+      = p ^ 2 * ‖ℓ‖ ^ 2 * m ^ 2 * Ld + (1 - p) * m ^ 2 * L := by
+    intro L
+    have h : p ^ 2 * ‖ℓ‖ ^ 2 * ((1 - p) / (p ^ 2 * ‖ℓ‖ ^ 2)) = 1 - p := mul_div_cancel₀ _ hne
+    linear_combination (m ^ 2 * L) * h
+  have hℓ2 : ‖ℓ‖ ^ 2 ≤ K ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hℓK 2
+  have hm2 : m ^ 2 ≤ (1 + K * |1 - q|) ^ 2 := pow_le_pow_left₀ hm0 hmK 2
+  have h1 : p ^ 2 * ‖ℓ‖ ^ 2 * m ^ 2 * Ld ≤ p ^ 2 * K ^ 2 * (1 + K * |1 - q|) ^ 2 * Ld :=
+    mul_le_mul_of_nonneg_right (mul_le_mul (mul_le_mul_of_nonneg_left hℓ2 (sq_nonneg _)) hm2
+      (sq_nonneg _) (by positivity)) hLd
+  have h2 : (p ^ 2 * ‖ℓ‖ ^ 2 * A * Ld + n * ε) / δ ≤ (p ^ 2 * K ^ 2 * A * Ld + n * ε) / δ :=
+    div_le_div_of_nonneg_right (add_le_add (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hℓ2 (sq_nonneg _)) hA0) hLd)
+      le_rfl) hδ.le
+  have h3 : (1 - p) * m ^ 2 * lineBound p ℓ u q s κ κ' δ ε Ld n
+      ≤ (1 - p) * (1 + K * |1 - q|) ^ 2 * ((p ^ 2 * K ^ 2 * A * Ld + n * ε) / δ) :=
+    (mul_le_mul_of_nonneg_left hLB (mul_nonneg h1p (sq_nonneg _))).trans
+      (mul_le_mul (mul_le_mul_of_nonneg_left hm2 h1p) h2 hLB0 (mul_nonneg h1p (sq_nonneg _)))
+  have h4 : p ^ 2 * K ^ 2 * (1 + K * |1 - q|) ^ 2 * Ld
+        + (1 - p) * (1 + K * |1 - q|) ^ 2 * ((p ^ 2 * K ^ 2 * A * Ld + n * ε) / δ) + n * ε
+      = prop6C₁ p K q s κ κ' δ * Ld + prop6C₂ p K q δ * (n * ε) := by
+    rw [prop6C₁, prop6C₂, ← hA]
+    ring
+  rw [hα, hcα]
+  linarith
+
 /-- Proposition 6, bound (7), **assuming the second formula of (15)** with an operator-norm error at most
 `ε` on the circle `‖z‖ = R`, for the average restricted to the gap event, with `y = diag E Y`. The scalar
 functions `ℓ`, `u` are any functions that are bounded by `K` on the circle and satisfy the contraction
@@ -474,7 +561,47 @@ theorem prop6_of_approx (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (hP : IsSymm
           * (termT (kronC P Q) (kronCompl P Q) J j)ᴴ)‖
       ≤ prop6C₁ p K q s κ κ' δ * lineSum d
         + prop6C₂ p K q δ * (max (Fintype.card N : ℝ) (Fintype.card N') * ε) := by
-  sorry
+  set C : ℝ := prop6C₁ p K q s κ κ' δ * lineSum d
+    + prop6C₂ p K q δ * (max (Fintype.card N : ℝ) (Fintype.card N') * ε) with hCdef
+  set G : Finset (Finset (N × N')) :=
+    Finset.univ.filter fun J => HasGap (kronCompl P Q) g J with hGdef
+  have hw : ∀ J ∈ G, 0 ≤ bernW p J := fun J _ =>
+    mul_nonneg (pow_nonneg hp.le _) (pow_nonneg (sub_nonneg.2 hp1) _)
+  have hgap : ∀ J ∈ G, HasGap (kronCompl P Q) g J := fun J hJ => (Finset.mem_filter.1 hJ).2
+  have hBs : (kronC P Q)ᴴ = kronC P Q := b_kronC_conjTranspose P Q hP.1 hQ.1
+  have hC : ∀ z : ℂ, ‖z‖ = R →
+      ‖pTr₁ (∑ J ∈ G, bernW p J • (kronC P Q * secY (kronCompl P Q) z J d * (kronC P Q)ᴴ))‖ ≤ C ∧
+      ‖pTr₂ (∑ J ∈ G, bernW p J • (kronC P Q * secY (kronCompl P Q) z J d * (kronC P Q)ᴴ))‖
+        ≤ C := by
+    intro z hz
+    have hsum : ∑ J ∈ G, bernW p J • (kronC P Q * secY (kronCompl P Q) z J d * (kronC P Q)ᴴ)
+        = kronC P Q * gapY (kronCompl P Q) g p z d * kronC P Q := by
+      rw [gapY, b_gapE_eq, ← hGdef, Matrix.mul_sum, Matrix.sum_mul, hBs]
+      exact Finset.sum_congr rfl fun J _ => by rw [Matrix.mul_smul, Matrix.smul_mul]
+    rw [hsum]
+    obtain ⟨y, hydiag, hy⟩ : ∃ y : N × N' → ℝ,
+        (∀ x, gapY (kronCompl P Q) g p z d x x = (y x : ℂ)) ∧ ∀ x, 0 ≤ y x :=
+      b_gapY_diag (kronCompl P Q) g p z d hp.le hp1 hd
+    have hyre : (fun x => (gapY (kronCompl P Q) g p z d x x).re) = y := by
+      funext x
+      rw [hydiag, Complex.ofReal_re]
+    have hErr := h15 z hz
+    rw [hyre] at hErr
+    have hε : 0 ≤ ε := (norm_nonneg _).trans hErr
+    have h := weighted_second_moment_bound P Q hP hQ s κ κ' q p δ ε (ℓ z) (u z) hPd hQd
+      (hκ' z hz) hp hp1 (hℓ z hz) hδ (hcontr z hz) d y (gapY (kronCompl P Q) g p z d) _
+      (add_sub_cancel _ _).symm hydiag hy hErr
+    have harith := b_prop6_arith p K q s κ κ' δ ε (lineSum d)
+      (max (Fintype.card N : ℝ) (Fintype.card N')) (ℓ z) (u z) hp hp1 hδ (hℓ z hz) (hℓK z hz)
+      (huK z hz) hε (b_lineSum_nonneg d) (le_max_of_le_left (Nat.cast_nonneg _))
+    refine ⟨h.2.1.trans ?_, h.2.2.trans ?_⟩
+    · exact harith _ (mul_le_mul_of_nonneg_right (le_max_right _ _) hε)
+    · exact harith _ (mul_le_mul_of_nonneg_right (le_max_left _ _) hε)
+  rw [b_gapE_eq, ← hGdef]
+  exact ⟨coefficient_bound_of_circle₁ (kronC P Q) (kronCompl P Q) g R C G (bernW p) hw hgap hR hRg
+      d hd (fun z hz => (hC z hz).1) j,
+    coefficient_bound_of_circle₂ (kronC P Q) (kronCompl P Q) g R C G (bernW p) hw hgap hR hRg
+      d hd (fun z hz => (hC z hz).2) j⟩
 
 /-- The hypotheses of `prop6_of_approx` hold together: `P = Q = 1` on one point, so `H = 0` and every
 mask has the gap with `g = 1`; `u = 0`, `ℓ = 1`, `s = q = 1`, `R = 2`, `K = 1`, `κ = κ' = 0`, `δ = p`,
@@ -489,7 +616,52 @@ theorem prop6_instance (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (d : Fin 1 × Fin 
       ‖gapY (kronCompl P P) 1 p z d
           - mainY (fMat (kronCompl P P) p 1 0 1) p 1 d
               (fun x => (gapY (kronCompl P P) 1 p z d x x).re)‖ ≤ 0 := by
-  sorry
+  intro P
+  have hH : kronCompl P P = 0 := by
+    have h : kronC P P = 1 := by
+      rw [kronC, one_kronecker_one, Matrix.map_one _ Complex.ofReal_zero Complex.ofReal_one]
+    rw [kronCompl, h, sub_self]
+  have hgap : ∀ J, HasGap (kronCompl P P) 1 J := fun J => by
+    simp [HasGap, hH]
+  refine ⟨⟨transpose_one, Matrix.one_mul 1⟩, fun i => by simp [P], fun x => by simp [kerD], hgap,
+    by simp, fun z _ => ?_⟩
+  have huniv : (Finset.univ : Finset (Finset (Fin 1 × Fin 1))) = {∅, {(0, 0)}} := by decide
+  have hne : (∅ : Finset (Fin 1 × Fin 1)) ≠ {(0, 0)} := by decide
+  have hm0 : mask (∅ : Finset (Fin 1 × Fin 1)) = 0 := by
+    simp [mask]
+  have hm1 : mask ({(0, 0)} : Finset (Fin 1 × Fin 1)) = 1 := by
+    rw [mask, ← diagonal_one]
+    congr 1
+    funext i
+    rw [Subsingleton.elim i (0, 0)]
+    simp
+  have hsec : ∀ J, secY (kronCompl P P) z J d = mask J * cdiag d * (mask J)ᴴ := fun J => by
+    simp [secY, resF, resA, hH]
+  have hY : gapY (kronCompl P P) 1 p z d = (p : ℂ) • cdiag d := by
+    have hw : bernW p ({(0, 0)} : Finset (Fin 1 × Fin 1)) = p := by
+      simp [bernW]
+    rw [gapY, gapE, bernE, huniv, Finset.sum_pair hne]
+    simp only [hgap, ↓reduceIte, hsec, hm0, hm1, hw, Matrix.zero_mul, smul_zero, zero_add,
+      Matrix.one_mul, conjTranspose_one, Matrix.mul_one, Complex.coe_smul]
+  have hy : (fun x => (gapY (kronCompl P P) 1 p z d x x).re) = fun x => p * d x := by
+    funext x
+    simp [hY, cdiag]
+  have hf : fMat (kronCompl P P) p 1 0 1 = (p : ℂ) • 1 := by
+    simp [fMat]
+  have hc : cdiag (fun x => p * d x) = (p : ℂ) • cdiag d := by
+    rw [cdiag, cdiag, ← diagonal_smul]
+    congr 1
+    funext i
+    simp
+  rw [norm_le_zero_iff, sub_eq_zero, hy, hY, mainY, hf, hc]
+  simp only [conjTranspose_smul, conjTranspose_one, Complex.star_def, Complex.conj_ofReal,
+    Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one, smul_smul, norm_one,
+    ← add_smul]
+  congr 1
+  have hp' : (p : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hp.ne'
+  push_cast
+  field_simp
+  ring
 
 /-- Restoring the masks without the gap in one coefficient of (7): since `‖T_j‖ ≤ 1` for every mask, the
 cost is at most the dimension of the traced index times `‖d‖_∞` times the probability that the gap (8)
