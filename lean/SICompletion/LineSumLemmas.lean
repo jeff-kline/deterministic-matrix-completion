@@ -154,18 +154,22 @@ section PartialTraceLinear
 
 variable {N N' : Type*} [Fintype N] [Fintype N']
 
+omit [Fintype N] in
 theorem b_pTr₁_add (X Y : Matrix (N × N') (N × N') ℂ) : pTr₁ (X + Y) = pTr₁ X + pTr₁ Y := by
   ext i i'
   simp [pTr₁, Finset.sum_add_distrib]
 
+omit [Fintype N'] in
 theorem b_pTr₂_add (X Y : Matrix (N × N') (N × N') ℂ) : pTr₂ (X + Y) = pTr₂ X + pTr₂ Y := by
   ext j j'
   simp [pTr₂, Finset.sum_add_distrib]
 
+omit [Fintype N] in
 theorem b_pTr₁_smul (a : ℂ) (X : Matrix (N × N') (N × N') ℂ) : pTr₁ (a • X) = a • pTr₁ X := by
   ext i i'
   simp [pTr₁, Finset.mul_sum]
 
+omit [Fintype N'] in
 theorem b_pTr₂_smul (a : ℂ) (X : Matrix (N × N') (N × N') ℂ) : pTr₂ (a • X) = a • pTr₂ X := by
   ext j j'
   simp [pTr₂, Finset.mul_sum]

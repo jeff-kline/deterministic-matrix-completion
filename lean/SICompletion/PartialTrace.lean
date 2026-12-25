@@ -79,10 +79,10 @@ theorem b_norm_submatrix_le {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m] [Decida
   set E : Matrix n m 𝕜 := (1 : Matrix n n 𝕜).submatrix id e with hE
   have h1 : Eᴴ * X * E = X.submatrix e e := by
     ext i i'
-    simp [hE, Matrix.mul_apply, Matrix.one_apply, apply_ite (star : 𝕜 → 𝕜)]
+    simp [hE, Matrix.mul_apply, Matrix.one_apply]
   have h2 : Eᴴ * E = 1 := by
     ext i i'
-    simp [hE, Matrix.mul_apply, Matrix.one_apply, apply_ite (star : 𝕜 → 𝕜), he.eq_iff, eq_comm]
+    simp [hE, Matrix.mul_apply, Matrix.one_apply, he.eq_iff, eq_comm]
   have hE1 : ‖E‖ ≤ 1 := by
     have h3 : ‖(1 : Matrix m m 𝕜)‖ ≤ 1 := b_norm_proj_le 1 conjTranspose_one (Matrix.one_mul 1)
     rw [← h2, l2_opNorm_conjTranspose_mul_self] at h3

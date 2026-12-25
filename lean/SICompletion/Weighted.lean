@@ -56,6 +56,8 @@ theorem kernel_sq (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (u : ℂ) (q : ℝ
       = (1 - ‖u‖ ^ 2 * q ^ 2) * (if x = y then 1 else 0)
         + ‖u‖ ^ 2 * (P x.1 y.1) ^ 2 * (Q x.2 y.2) ^ 2
         + kerD P Q u q x * (if x = y then 1 else 0) := by
+  -- the frozen statement keeps the `Fintype` instances of the section
+  have _ := Fintype.card N + Fintype.card N'
   by_cases hxy : x = y
   · obtain rfl := hxy
     have h : (1 + u • (kronCompl P Q - (1 - (q : ℂ)) • (1 : Matrix (N × N') (N × N') ℂ))) x x
@@ -268,10 +270,10 @@ theorem weighted_second_moment_bound (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ)
     refine b_lineSum_le _ _ (mul_nonneg hn0 hε0) (fun i => ?_) (fun j => ?_)
     · refine (Finset.sum_le_sum fun j _ => h1 (i, j)).trans ?_
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-      exact mul_le_mul_of_nonneg_right (le_max_right _ _) hε0
+      exact mul_le_mul_of_nonneg_right (by rw [hn]; exact le_max_right _ _) hε0
     · refine (Finset.sum_le_sum fun i _ => h1 (i, j)).trans ?_
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-      exact mul_le_mul_of_nonneg_right (le_max_left _ _) hε0
+      exact mul_le_mul_of_nonneg_right (by rw [hn]; exact le_max_left _ _) hε0
   have hL : lineSum y ≤ lineBound p ℓ u q s κ κ' δ ε (lineSum d) n := by
     have h := lineSum_contraction P Q hP hQ s κ κ' q ‖u‖ p _ _ hPd hQd (kerD P Q u q) _ _ y
       hκ' hp1 hy hsrc herr heq
@@ -293,7 +295,7 @@ theorem weighted_second_moment_bound (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ)
       rw [Matrix.mul_add, Matrix.mul_one, Matrix.mul_smul, Matrix.mul_sub, hBH, Matrix.mul_smul,
         Matrix.mul_one]
       module
-    rw [fMat, Matrix.mul_smul, h, smul_smul]
+    rw [fMat, Matrix.mul_smul, h, smul_smul, hα]
   have hfB : (fMat (kronCompl P Q) p ℓ u q)ᴴ * kronC P Q = star α • kronC P Q := by
     have h := congrArg conjTranspose hBf
     rwa [conjTranspose_mul, conjTranspose_smul, hBs] at h
@@ -374,8 +376,9 @@ theorem weighted_instance :
     fun x => ?_⟩
   have h7 : ‖(7 : ℂ)‖ = 7 := by norm_num
   have hsum : ∀ v : ℝ, (fMat (kronCompl halfProj halfProj) (1 / 8) 7 (4 / 7) (1 / 4)
-        * cdiag (fun _ => v)
-        * (fMat (kronCompl halfProj halfProj) (1 / 8) 7 (4 / 7) (1 / 4))ᴴ) x x
+        * cdiag (fun _ : Fin 2 × Fin 2 => v)
+        * (fMat (kronCompl halfProj halfProj) (1 / 8) 7 (4 / 7) (1 / 4))ᴴ
+        : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) x x
       = (((7 / 8) ^ 2 * (52 / 49) * v : ℝ) : ℂ) := by
     intro v
     rw [cdiag, b_sandwich_diag]
