@@ -24,7 +24,7 @@ noncomputable section
 def avgT {N N' : Type*} [Fintype N] [DecidableEq N] [Fintype N'] [DecidableEq N']
     (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (p : ℝ) (d : N × N' → ℝ) (j : ℕ) :
     Matrix (N × N') (N × N') ℂ :=
-  bernE p fun J => termT (kronC P Q) (kronCompl P Q) J j * cdiag d
+  bernE p fun J : Finset (N × N') => termT (kronC P Q) (kronCompl P Q) J j * cdiag d
     * (termT (kronC P Q) (kronCompl P Q) J j)ᴴ
 
 /-- The probability that the gap (8) fails. -/
