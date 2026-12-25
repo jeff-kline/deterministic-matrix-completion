@@ -229,7 +229,7 @@ theorem restore_off_gap (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (hP : IsSymm
     unfold gapE bernE
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun J _ => ?_
-    split_ifs <;> simp
+    by_cases h : HasGap (kronCompl P Q) g J <;> simp [h]
   have hrest : ‖bernE p (fun J => if HasGap (kronCompl P Q) g J then 0 else T J)‖
       ≤ ‖d‖ * bad := by
     simp only [bad, bernE, smul_eq_mul]
@@ -237,11 +237,11 @@ theorem restore_off_gap (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (hP : IsSymm
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun J _ => ?_)
     have hw : 0 ≤ bernW p J :=
       mul_nonneg (pow_nonneg hp _) (pow_nonneg (sub_nonneg.mpr hp1) _)
-    rw [norm_smul, Real.norm_of_nonneg hw, mul_comm ‖d‖]
+    rw [norm_smul, Real.norm_of_nonneg hw, mul_left_comm ‖d‖]
     refine mul_le_mul_of_nonneg_left ?_ hw
-    split_ifs
-    · rw [norm_zero, mul_zero]
-    · rw [mul_one]; exact hT J
+    by_cases h : HasGap (kronCompl P Q) g J
+    · simp [h]
+    · simpa [h] using hT J
   have hadd₁ : ∀ X Y : Matrix (N × N') (N × N') ℂ, pTr₁ (X + Y) = pTr₁ X + pTr₁ Y := by
     intro X Y
     ext i i'
