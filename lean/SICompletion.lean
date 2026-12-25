@@ -5,6 +5,7 @@ public import SICompletion.BranchLemmas
 public import SICompletion.CircleLemmas
 public import SICompletion.Certificate
 public import SICompletion.Interpolation
+public import SICompletion.ConverseLemmas
 public import SICompletion.Converse
 public import SICompletion.Resolvent
 public import SICompletion.BitAverage
