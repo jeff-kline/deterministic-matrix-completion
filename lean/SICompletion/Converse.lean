@@ -3,11 +3,11 @@ module
 public import SICompletion.Certificate
 
 /-!
-# The converse half of Theorem 1 (Section 5)
+# The deterministic step of the converse half of Theorem 1 (Section 5)
 
 The subgradients of the nuclear norm at `X = U diag(σ) Vᵀ` with positive `σ` are `S + D` with `D` a normal
 contraction. Consequently `X` is a minimizer of the completion program exactly when `C ≤ 1`, and it is not
-a minimizer when `C > 1`. The last two statements show, for one `2 × 2` target of rank one, that `C` can
+a minimizer when `C > 1`. That `C > 1` with probability tending to one below the threshold is not formalized. The last two statements show, for one `2 × 2` target of rank one, that `C` can
 be on either side of one.
 -/
 
@@ -41,14 +41,16 @@ theorem subgradient_structure (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ
       opNorm (W - polarFactor U V) ≤ 1 := by
   sorry
 
-/-- `X` is a minimizer of the completion program exactly when `C ≤ 1` (Section 5). No gap is assumed. -/
+/-- `X` is a minimizer of the completion program exactly when `C ≤ 1`. No gap is assumed. This is slightly
+stronger than Section 5, which shows that `X` is not a minimizer when `C > 1`, and is the unique one when
+`C < 1` and the gap holds. -/
 theorem minimizer_iff_certNorm_le_one (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 1)
     (hV : Vᵀ * V = 1) (hσ : ∀ k, 0 < σ k) (E : Set (N × N)) :
     IsCompletionMinimizer (lowRank U V σ) E ↔ certNorm U V E ≤ 1 := by
   sorry
 
-/-- The converse half of Theorem 1: if `C > 1`, some feasible matrix has a smaller nuclear norm than
-`X`. -/
+/-- The deterministic step of the converse half of Theorem 1: if `C > 1`, some feasible matrix has a
+smaller nuclear norm than `X`. -/
 theorem not_minimizer_of_one_lt_certNorm (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 1)
     (hV : Vᵀ * V = 1) (hσ : ∀ k, 0 < σ k) (E : Set (N × N)) (hC : 1 < certNorm U V E) :
     ∃ Y : Matrix N N ℝ, SupportedOn E (Y - lowRank U V σ) ∧

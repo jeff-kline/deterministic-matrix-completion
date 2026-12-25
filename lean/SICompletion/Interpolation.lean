@@ -62,7 +62,8 @@ theorem interpMap_spec (U V : Matrix N K ℝ) (hU : Uᵀ * U = 1) (hV : Vᵀ * V
       cellMask I * interpMap U V I = cellMask I := by
   sorry
 
-/-- The operator norm bound for `L` on the gap event (Section 5): `‖L x‖² ≤ g⁻¹ ‖x‖²`. -/
+/-- An operator norm bound for `L` on the gap event: `‖L x‖² ≤ g⁻¹ ‖x‖²`. Sections 4 and 5 use weaker forms
+of it. -/
 theorem interpMap_norm (U V : Matrix N K ℝ) (hU : Uᵀ * U = 1) (hV : Vᵀ * V = 1)
     (I : Finset (N × N)) (g : ℝ) (hg : 0 < g) (hgap : ErasureGap U V (↑I) g) (x : N × N → ℝ) :
     (interpMap U V I *ᵥ x) ⬝ᵥ (interpMap U V I *ᵥ x) ≤ g⁻¹ * (x ⬝ᵥ x) := by

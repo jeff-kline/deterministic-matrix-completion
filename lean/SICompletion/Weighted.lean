@@ -191,7 +191,8 @@ theorem prop6_of_approx (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (hP : IsSymm
 
 /-- The hypotheses of `prop6_of_approx` hold together: `P = Q = 1` on one point, so `H = 0` and every
 mask has the gap with `g = 1`; `u = 0`, `ℓ = 1`, `s = q = 1`, `R = 2`, `K = 1`, `κ = κ' = 0`, `δ = p`,
-and (15) is exact (`ε = 0`). -/
+and (15) is exact (`ε = 0`). This shows only that the hypotheses are consistent: `q = 1` is outside the
+paper's range, and `u = 0` is not the branch (9) there. -/
 theorem prop6_instance (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (d : Fin 1 × Fin 1 → ℝ) :
     let P : Matrix (Fin 1) (Fin 1) ℝ := 1
     IsSymmProj P ∧ (∀ i, |P i i - 1| ≤ 0) ∧ (∀ x, kerD P P 0 1 x ≤ 0) ∧

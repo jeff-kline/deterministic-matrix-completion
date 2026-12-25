@@ -3,7 +3,7 @@ module
 public import SICompletion.Basic
 
 /-!
-# The certificate norm of Section 1 and the recovery half of Theorem 1
+# The certificate norm of Section 1 and the deterministic step of recovery in Theorem 1
 
 `X = U diag(σ) Vᵀ` is the target (`MCThreshold.lowRank`), `S = U Vᵀ` (`MCThreshold.polarFactor`) and
 `B H = (1 - U Uᵀ) H (1 - V Vᵀ)` (`MCThreshold.normalProj`). The set `E` is the set of erased (missing)

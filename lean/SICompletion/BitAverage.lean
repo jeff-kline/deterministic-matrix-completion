@@ -6,7 +6,8 @@ public import SICompletion.Resolvent
 # Averaging over the Bernoulli mask
 
 `bernE p f` is the expectation of `f` over the random set of erased cells, each cell erased independently
-with probability `p`. The statements here are the identities behind (15) and the first row equation (16).
+with probability `p`. The statements here are the exact identities behind (15) and the first row equation (16).
+They are not assembled into a proof of (15): the estimates of the error terms are not formalized.
 -/
 
 @[expose] public section
@@ -71,7 +72,7 @@ theorem bit_average_second (H : Matrix ι ι ℂ) (hH : Hᵀ = H) (z : ℂ) (J :
 theorem second_moment_solution (H D Ybar Err f : Matrix ι ι ℂ) (y : ι → ℂ) (z p lam ℓ : ℂ)
     (hunit : IsUnit (1 - (z * lam) • H))
     (hf : f = lam • (1 - (z * lam) • H)⁻¹) (hsymm : fᵀ = f)
-    (hℓ : p * (1 - lam) * ℓ = (1 - p) * lam) (hlam : lam ≠ 0) (hp : p ≠ 0)
+    (hℓ : p * (1 - lam) * ℓ = (1 - p) * lam) (hlam : lam ≠ 0)
     (heq : (1 - (z * lam) • H) * Ybar
       = lam • (D * fᴴ) + ((1 - lam) / (p * star ℓ)) • (diagonal y * f.map star) + Err) :
     Ybar = f * D * fᴴ + ((1 - p) / (p ^ 2 * ((‖ℓ‖ ^ 2 : ℝ) : ℂ))) • (f * diagonal y * fᴴ)
