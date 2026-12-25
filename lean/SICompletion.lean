@@ -11,3 +11,5 @@ public import SICompletion.PartialTrace
 public import SICompletion.Weighted
 public import SICompletion.Walsh
 public import SICompletion.WalshExample
+public import SICompletion.Bridge
+public import SICompletion.PropSix

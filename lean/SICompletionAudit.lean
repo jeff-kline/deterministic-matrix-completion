@@ -63,3 +63,6 @@ import SICompletion
 #print axioms SICompletion.sqrt_rank_div_dim
 #print axioms SICompletion.explicit_strong_incoherence_mu_one
 #print axioms SICompletion.explicit_example_thirtyTwo
+#print axioms SICompletion.erasureGap_iff_hasGap
+#print axioms SICompletion.interpMap_eq_resF
+#print axioms SICompletion.prop6_assuming_second_moment
