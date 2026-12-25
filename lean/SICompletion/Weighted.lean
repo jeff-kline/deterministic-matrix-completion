@@ -2,6 +2,7 @@ module
 
 public import SICompletion.BitAverage
 public import SICompletion.LineSumLemmas
+public import SICompletion.CircleLemmas
 public import SICompletion.PartialTrace
 public import SICompletion.Scalars
 
@@ -415,7 +416,7 @@ theorem coefficient_bound_of_circle₁ (B H : Matrix (N × N') (N × N') ℂ) (g
     (hd : ∀ x, 0 ≤ d x)
     (hC : ∀ z : ℂ, ‖z‖ = R → ‖pTr₁ (∑ J ∈ G, w J • (B * secY H z J d * Bᴴ))‖ ≤ C) (j : ℕ) :
     R ^ (2 * j) * ‖pTr₁ (∑ J ∈ G, w J • (termT B H J j * cdiag d * (termT B H J j)ᴴ))‖ ≤ C := by
-  sorry
+  exact s_coeff (fun (n : N) (k : N') => (n, k)) B H g R C G w hw hgap hR hRg d hd hC j
 
 /-- Coefficient extraction on the circle `‖z‖ = R`, second partial trace. -/
 theorem coefficient_bound_of_circle₂ (B H : Matrix (N × N') (N × N') ℂ) (g R C : ℝ)
@@ -424,7 +425,7 @@ theorem coefficient_bound_of_circle₂ (B H : Matrix (N × N') (N × N') ℂ) (g
     (hd : ∀ x, 0 ≤ d x)
     (hC : ∀ z : ℂ, ‖z‖ = R → ‖pTr₂ (∑ J ∈ G, w J • (B * secY H z J d * Bᴴ))‖ ≤ C) (j : ℕ) :
     R ^ (2 * j) * ‖pTr₂ (∑ J ∈ G, w J • (termT B H J j * cdiag d * (termT B H J j)ᴴ))‖ ≤ C := by
-  sorry
+  exact s_coeff (fun (n : N') (k : N) => (k, n)) B H g R C G w hw hgap hR hRg d hd hC j
 
 /-- The expectation restricted to the gap event (8): masks without the gap contribute zero. It is not
 renormalized. -/
@@ -502,7 +503,50 @@ theorem restore_off_gap (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (hP : IsSymm
       if HasGap (kronCompl P Q) g J then (0 : ℝ) else 1
     ‖pTr₁ (bernE p T)‖ ≤ ‖pTr₁ (gapE (kronCompl P Q) g p T)‖ + Fintype.card N' * ‖d‖ * bad ∧
     ‖pTr₂ (bernE p T)‖ ≤ ‖pTr₂ (gapE (kronCompl P Q) g p T)‖ + Fintype.card N * ‖d‖ * bad := by
-  sorry
+  intro T bad
+  obtain ⟨hBs, hB⟩ := s_kron_proj P Q hP.1 hP.2 hQ.1 hQ.2
+  have hBn : ‖kronC P Q‖ ≤ 1 := s_norm_proj_le _ hBs hB
+  have hHn : ‖kronCompl P Q‖ ≤ 1 := by
+    refine s_norm_proj_le _ ?_
+      (IsIdempotentElem.one_sub (show IsIdempotentElem (kronC P Q) from hB))
+    rw [kronCompl, Matrix.conjTranspose_sub, Matrix.conjTranspose_one]
+    exact congrArg (fun X => 1 - X) hBs
+  have hT : ∀ J, ‖T J‖ ≤ ‖d‖ := fun J => s_norm_term_le _ _ hBn hHn J j d
+  have hsplit : bernE p T = gapE (kronCompl P Q) g p T
+      + bernE p (fun J => if HasGap (kronCompl P Q) g J then 0 else T J) := by
+    unfold gapE bernE
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun J _ => ?_
+    by_cases h : HasGap (kronCompl P Q) g J <;> simp [h]
+  have hrest : ‖bernE p (fun J => if HasGap (kronCompl P Q) g J then 0 else T J)‖
+      ≤ ‖d‖ * bad := by
+    simp only [bad, bernE, smul_eq_mul]
+    rw [Finset.mul_sum]
+    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun J _ => ?_)
+    have hw : 0 ≤ bernW p J :=
+      mul_nonneg (pow_nonneg hp _) (pow_nonneg (sub_nonneg.mpr hp1) _)
+    rw [norm_smul, Real.norm_of_nonneg hw, mul_left_comm ‖d‖]
+    refine mul_le_mul_of_nonneg_left ?_ hw
+    by_cases h : HasGap (kronCompl P Q) g J
+    · simp [h]
+    · simpa [h] using hT J
+  have hadd₁ : ∀ X Y : Matrix (N × N') (N × N') ℂ, pTr₁ (X + Y) = pTr₁ X + pTr₁ Y := by
+    intro X Y
+    ext i i'
+    simp [pTr₁, Finset.sum_add_distrib]
+  have hadd₂ : ∀ X Y : Matrix (N × N') (N × N') ℂ, pTr₂ (X + Y) = pTr₂ X + pTr₂ Y := by
+    intro X Y
+    ext i i'
+    simp [pTr₂, Finset.sum_add_distrib]
+  constructor
+  · rw [hsplit, hadd₁]
+    refine (norm_add_le _ _).trans (add_le_add le_rfl ((pTr_norm_le _).1.trans ?_))
+    rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left hrest (Nat.cast_nonneg _)
+  · rw [hsplit, hadd₂]
+    refine (norm_add_le _ _).trans (add_le_add le_rfl ((pTr_norm_le _).2.trans ?_))
+    rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left hrest (Nat.cast_nonneg _)
 
 end
 

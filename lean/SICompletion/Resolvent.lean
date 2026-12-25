@@ -50,7 +50,11 @@ def HasGap (H : Matrix ι ι ℂ) (g : ℝ) (J : Finset ι) : Prop := ‖mask J 
 /-- Where `I - z H M` is invertible, `(I - z H M)⁻¹ = I + z H F(z)`, the paper's formula for `A(z)`. -/
 theorem resA_eq (H : Matrix ι ι ℂ) (z : ℂ) (J : Finset ι) (h : IsUnit (1 - z • (H * mask J))) :
     resA H z J = 1 + z • (H * resF H z J) := by
-  sorry
+  have h' := Matrix.mul_nonsing_inv _ ((Matrix.isUnit_iff_isUnit_det _).mp h)
+  rw [Matrix.sub_mul, Matrix.one_mul, Matrix.smul_mul] at h'
+  unfold resF resA
+  rw [← Matrix.mul_assoc]
+  exact sub_eq_iff_eq_add.mp h'
 
 /-- The rank-one inverse formula (12). `H` is symmetric, the cell `i` is absent from `J`, and both forced
 states are invertible. With `a` the row `i` of `A` on `J` and `ℓ = F_{ii}` on `insert i J`:
@@ -71,7 +75,55 @@ theorem forced_bit (H : Matrix ι ι ℂ) (hH : Hᵀ = H) (z : ℂ) (J : Finset 
 in it. -/
 theorem isUnit_of_gap (H : Matrix ι ι ℂ) (g : ℝ) (z : ℂ) (J : Finset ι) (hgap : HasGap H g J)
     (hz : ‖z‖ * (1 - g) < 1) : ∀ J' ⊆ J, IsUnit (1 - z • (H * mask J')) := by
-  sorry
+  intro J' hJ'
+  have h1 : mask J' * mask J = mask J' := by
+    unfold mask
+    rw [Matrix.diagonal_mul_diagonal]
+    congr 1
+    funext i
+    by_cases hi : i ∈ J'
+    · simp [hi, hJ' hi]
+    · simp [hi]
+  have h2 : mask J * mask J' = mask J' := by
+    refine Eq.trans ?_ h1
+    unfold mask
+    rw [Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+    simp only [mul_comm]
+  have h3 : mask J' * mask J' = mask J' := by
+    unfold mask
+    rw [Matrix.diagonal_mul_diagonal]
+    congr 1
+    funext i
+    split_ifs <;> simp
+  have hM : ‖mask J'‖ ≤ 1 := by
+    rw [mask, Matrix.l2_opNorm_diagonal, pi_norm_le_iff_of_nonneg zero_le_one]
+    intro i
+    split_ifs <;> simp
+  have e : mask J' * (mask J * H * mask J) * mask J' = mask J' * H * mask J' := by
+    calc mask J' * (mask J * H * mask J) * mask J'
+        = (mask J' * mask J) * H * (mask J * mask J') := by simp only [Matrix.mul_assoc]
+      _ = mask J' * H * mask J' := by rw [h1, h2]
+  have h0 : 0 ≤ 1 - g := (norm_nonneg _).trans hgap
+  have hn : ‖mask J' * H * mask J'‖ ≤ 1 - g := by
+    rw [← e]
+    refine (norm_mul_le _ _).trans ?_
+    refine (mul_le_mul ((norm_mul_le _ _).trans (mul_le_mul hM hgap (norm_nonneg _) zero_le_one))
+      hM (norm_nonneg _) (mul_nonneg zero_le_one h0)).trans_eq ?_
+    rw [one_mul, mul_one]
+  have hX : ‖z • (mask J' * H * mask J')‖ < 1 := by
+    rw [norm_smul]
+    exact (mul_le_mul_of_nonneg_left hn (norm_nonneg z)).trans_lt hz
+  have hu := (Matrix.isUnit_iff_isUnit_det _).mp (isUnit_one_sub_of_norm_lt_one hX)
+  rw [Matrix.isUnit_iff_isUnit_det]
+  have hd : (1 - z • (H * mask J')).det = (1 - z • (mask J' * H * mask J')).det := by
+    have e1 : z • (H * mask J') = (z • (H * mask J')) * mask J' := by
+      rw [Matrix.smul_mul, Matrix.mul_assoc, h3]
+    have e2 : mask J' * (z • (H * mask J')) = z • (mask J' * H * mask J') := by
+      rw [Matrix.mul_smul, Matrix.mul_assoc]
+    conv_lhs => rw [e1]
+    rw [Matrix.det_one_sub_mul_comm, e2]
+  rw [hd]
+  exact hu
 
 /-- The two second-moment identities that follow from (12):
 `Y¹_{i:} = ℓ a D (F⁰)* + Y¹_{ii} ā`, `Y¹_{ii} = |ℓ|² a D a*`, and `Y⁰_{i:} = 0`. -/
