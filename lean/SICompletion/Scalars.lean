@@ -6,7 +6,7 @@ public import SICompletion.BranchLemmas
 # The scalar functions (9), the identities (10) and the contraction (11)
 
 `q = s²` with `s = 1 - k/n` is the fraction of the normal space at the actual rank (not its limit),
-`ρ = 1 - q`, `p` is the erasure probability, and `u(z)` is the branch at zero of
+`ρ = 1 - q`, `p` is the erasure probability, and in the paper `u(z)` is the branch at zero of
 `u = z (p + (1-p) ρ u)(1 + q u)`, with `λ = p + (1-p) ρ u` and `ℓ = λ / (p (1 - ρ u))`.
 -/
 

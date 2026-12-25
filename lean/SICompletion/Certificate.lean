@@ -3,7 +3,7 @@ module
 public import SICompletion.Basic
 
 /-!
-# The certificate norm of Section 1 and the deterministic step of recovery in Theorem 1
+# The certificate norm of Section 1 and the last step of recovery in Theorem 1
 
 `X = U diag(σ) Vᵀ` is the target (`MCThreshold.lowRank`), `S = U Vᵀ` (`MCThreshold.polarFactor`) and
 `B H = (1 - U Uᵀ) H (1 - V Vᵀ)` (`MCThreshold.normalProj`). The set `E` is the set of erased (missing)
@@ -113,8 +113,8 @@ theorem nucNorm_growth (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 
     rw [Real.sqrt_eq_zero'.mpr hg.le]
     exact h
 
-/-- The deterministic step of the recovery statement of Theorem 1: if `C < 1` and there is a positive gap
-on the erased set, then `X` is the unique minimizer. -/
+/-- The last step of the recovery statement of Theorem 1, which is deterministic: if `C < 1` and there is a
+positive gap on the erased set, then `X` is the unique minimizer. -/
 theorem unique_of_certNorm_lt_one (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 1)
     (hV : Vᵀ * V = 1) (hσ : ∀ k, 0 ≤ σ k) (E : Set (N × N)) (g : ℝ) (hg : 0 < g)
     (hgap : ErasureGap U V E g) (hC : certNorm U V E < 1) :

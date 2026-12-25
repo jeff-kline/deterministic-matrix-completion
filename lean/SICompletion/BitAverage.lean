@@ -6,7 +6,7 @@ public import SICompletion.Resolvent
 # Averaging over the Bernoulli mask
 
 `bernE p f` is the expectation of `f` over the random set of erased cells, each cell erased independently
-with probability `p`. The statements here are the exact identities behind (15) and the row equation (16).
+with probability `p`. The statements here are exact identities used for (15) and for the row equation (16).
 They are not assembled into a proof of (15): the estimates of the error terms are not formalized.
 -/
 

@@ -536,8 +536,8 @@ theorem b_prop6_arith (p K q s κ κ' δ ε Ld n : ℝ) (ℓ u : ℂ) (hp : 0 < 
 
 /-- The bound (7) for the average restricted to the gap event, **assuming the second formula of (15)** with
 an operator-norm error at most `ε` on the circle `‖z‖ = R`, with `y = diag E Y`. The scalar
-functions `ℓ`, `u` are any functions that are bounded by `K` on the circle and satisfy the contraction
-(11) with margin `δ`. The constants depend only on `p, K, q, s, κ, κ', δ`. The masks without the gap are
+functions `ℓ`, `u` are any functions that are bounded by `K` on the circle, with `ℓ ≠ 0`, and satisfy the
+contraction (11) with margin `δ`. The constants depend only on `p, K, q, s, κ, κ', δ`. The masks without the gap are
 not included here; see `restore_off_gap`. -/
 theorem prop6_of_approx (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (hP : IsSymmProj P)
     (hQ : IsSymmProj Q) (s κ κ' q p g R K δ ε : ℝ) (ℓ u : ℂ → ℂ) (hPd : ∀ i, |P i i - s| ≤ κ)
