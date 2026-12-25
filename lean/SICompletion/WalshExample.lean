@@ -60,7 +60,7 @@ theorem isUnit_one_sub_walshC (T' : Type*) [Fintype T'] [DecidableEq T'] :
   have e : 1 - walshC T' = (1 : Matrix T' T' (ZMod 2)) ⊗ₖ !![1, 1; 1, 0] := by
     rw [← h, walshC, ← Matrix.one_kronecker_one (m := T') (n := Fin 2)]
     ext p q
-    simp only [Matrix.sub_apply, Matrix.kronecker_apply, mul_sub]
+    simp only [Matrix.sub_apply, Matrix.kroneckerMap_apply, mul_sub]
   rw [e]
   exact IsUnit.of_mul_eq_one_right _ (c_walshC_mul T')
 
