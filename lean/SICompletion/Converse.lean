@@ -282,9 +282,11 @@ def a_exC (Z : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
 
 /-- `a_exP` is the complementary projection of `exFrame`. -/
 lemma a_exP_eq : 1 - exFrame * exFrameᵀ = a_exP := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    norm_num [exFrame, a_exP, Matrix.mul_apply, Fin.sum_univ_two]
+  have h0 : exFrame 0 0 = 3 / 5 := rfl
+  have h1 : exFrame 1 0 = 4 / 5 := rfl
+  refine Matrix.ext (Fin.forall_fin_two.mpr ⟨Fin.forall_fin_two.mpr ⟨?_, ?_⟩,
+    Fin.forall_fin_two.mpr ⟨?_, ?_⟩⟩)
+  all_goals norm_num [a_exP, Matrix.mul_apply, Fin.sum_univ_two, h0, h1]
 
 /-- `a_exP` is idempotent. -/
 lemma a_exP_mul : a_exP * a_exP = a_exP := by
@@ -301,9 +303,15 @@ lemma a_exProj (Z : Matrix (Fin 2) (Fin 2) ℝ) :
     normalProj exFrame exFrame Z = a_exC Z • a_exP := by
   unfold normalProj
   rw [a_exP_eq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [a_exP, a_exC, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  have h00 : a_exP 0 0 = 16 / 25 := rfl
+  have h01 : a_exP 0 1 = -(12 / 25) := rfl
+  have h10 : a_exP 1 0 = -(12 / 25) := rfl
+  have h11 : a_exP 1 1 = 9 / 25 := rfl
+  refine Matrix.ext (Fin.forall_fin_two.mpr ⟨Fin.forall_fin_two.mpr ⟨?_, ?_⟩,
+    Fin.forall_fin_two.mpr ⟨?_, ?_⟩⟩)
+  all_goals simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul, a_exC,
+    h00, h01, h10, h11]
+  all_goals ring
 
 /-- `C` for one erased cell of `exFrame`, from the coefficient forced by that cell. -/
 lemma a_exCertNorm (q : Fin 2 × Fin 2) (c : ℝ)

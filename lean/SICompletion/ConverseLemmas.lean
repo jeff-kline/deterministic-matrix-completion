@@ -26,7 +26,7 @@ lemma a_isCompact_ball (r : ℝ) : IsCompact {Z : Matrix N N ℝ | opNorm Z ≤ 
   have : ProperSpace (Matrix N N ℝ) := FiniteDimensional.proper_real (Matrix N N ℝ)
   have h : {Z : Matrix N N ℝ | opNorm Z ≤ r} = Metric.closedBall 0 r := by
     ext Z
-    rw [Set.mem_setOf_eq, mem_closedBall_zero_iff]
+    rw [Set.mem_ofPred_eq, mem_closedBall_zero_iff]
     exact Iff.rfl
   rw [h]
   exact isCompact_closedBall 0 r
@@ -81,7 +81,7 @@ lemma a_isClosed_cert (U V : Matrix N K ℝ) (E : Set (N × N)) :
     isClosed_eq ((continuous_const.matrix_mul continuous_id).matrix_mul continuous_const)
       continuous_id
   have h2 : IsClosed {Z : Matrix N N ℝ | ∀ q ∈ E, (polarFactor U V + Z) q.1 q.2 = 0} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact isClosed_iInter fun q => isClosed_iInter fun _ =>
       isClosed_eq ((continuous_const.add continuous_id).matrix_elem q.1 q.2) continuous_const
   exact h1.inter h2
@@ -175,6 +175,7 @@ lemma a_proj_dot (U : Matrix N K ℝ) (hU : Uᵀ * U = 1) (v : N → ℝ) :
     dotProduct_sub, h]
   linarith
 
+omit [DecidableEq N] in
 /-- The pairing of `W` with `U diag(σ) Vᵀ` column by column. -/
 lemma a_pair (U V : Matrix N K ℝ) (σ : K → ℝ) (W : Matrix N N ℝ) :
     frobInner W (lowRank U V σ) = ∑ k, (Vᵀ * (Wᵀ * U)) k k * σ k := by
@@ -184,6 +185,7 @@ lemma a_pair (U V : Matrix N K ℝ) (σ : K → ℝ) (W : Matrix N N ℝ) :
       simp only [Matrix.mul_assoc]]
   simp only [trace, diag, mul_diagonal]
 
+omit [Fintype K] in
 /-- For a contraction `W` each column pairing is at most one, and equality forces `W v_k = u_k`. -/
 lemma a_col (U V : Matrix N K ℝ) (hU : Uᵀ * U = 1) (hV : Vᵀ * V = 1) (W : Matrix N N ℝ)
     (hW : opNorm W ≤ 1) (k : K) :
