@@ -56,14 +56,25 @@ def ErasureGap (U V : Matrix N K ℝ) (E : Set (N × N)) (g : ℝ) : Prop :=
 /-- A certificate works on every smaller set (Section 5): `C` is monotone in the erased set. -/
 theorem certNorm_mono (U V : Matrix N K ℝ) {E E' : Set (N × N)} (h : E ⊆ E') :
     certNorm U V E ≤ certNorm U V E' := by
-  sorry
+  unfold certNorm
+  exact le_iInf fun Z => le_iInf fun hZ =>
+    iInf₂_le_of_le Z ⟨hZ.1, fun q hq => hZ.2 q (h hq)⟩ le_rfl
 
 /-- `C < c` exactly when some certificate has operator norm below `c`. For `c ≤ 0` both sides are
 false. -/
 theorem certNorm_lt_iff (U V : Matrix N K ℝ) (E : Set (N × N)) (c : ℝ) :
     certNorm U V E < ENNReal.ofReal c ↔
       ∃ Z : Matrix N N ℝ, IsCertificate U V E Z ∧ opNorm Z < c := by
-  sorry
+  have h0 : ∀ Z : Matrix N N ℝ, 0 ≤ opNorm Z := fun Z => by
+    unfold opNorm
+    exact norm_nonneg _
+  unfold certNorm
+  simp only [iInf_lt_iff]
+  constructor
+  · rintro ⟨Z, hZ, h⟩
+    exact ⟨Z, hZ, (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (h0 Z)).mp h⟩
+  · rintro ⟨Z, hZ, h⟩
+    exact ⟨Z, hZ, (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (h0 Z)).mpr h⟩
 
 section Frames
 
@@ -79,7 +90,28 @@ theorem nucNorm_growth (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 
     (H : Matrix N N ℝ) (hH : SupportedOn E H) :
     (1 - opNorm Z) * Real.sqrt g * frobNorm H ≤
       nucNorm (lowRank U V σ + H) - nucNorm (lowRank U V σ) := by
-  sorry
+  have hcert : ∀ q ∈ E, (polarFactor U V - 0 + Z) q.1 q.2 = 0 := by
+    intro q hq
+    rw [sub_zero]
+    exact hZ.2 q hq
+  have h0 : ∀ M : Matrix N N ℝ, tiltObj 0 M = nucNorm M := by
+    intro M
+    simp [tiltObj, frobInner]
+  rcases le_or_gt 0 g with hg | hg
+  · have h := tiltObj_growth U V σ hU hV hσ 0 Z E (opNorm Z) g hZ.1 le_rfl hZ1 hcert hg hgap H hH
+    rwa [h0, h0] at h
+  · have h0gap : ∀ H : Matrix N N ℝ, SupportedOn E H →
+        (0 : ℝ) * frobNorm H ^ 2 ≤ frobInner H (normalProj U V H) := by
+      intro H _
+      have e : frobInner H (normalProj U V H) = frobNorm (normalProj U V H) ^ 2 := by
+        rw [← gr_frobInner_self, gr_frobInner_proj, gr_normalProj_idem U V hU hV]
+      rw [zero_mul, e]
+      positivity
+    have h := tiltObj_growth U V σ hU hV hσ 0 Z E (opNorm Z) 0 hZ.1 le_rfl hZ1 hcert le_rfl
+      h0gap H hH
+    rw [h0, h0, Real.sqrt_zero] at h
+    rw [Real.sqrt_eq_zero'.mpr hg.le]
+    exact h
 
 /-- The deterministic half of the recovery statement of Theorem 1: if `C < 1` and there is a positive gap
 on the erased set, then `X` is the unique minimizer. -/
@@ -87,7 +119,10 @@ theorem unique_of_certNorm_lt_one (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : 
     (hV : Vᵀ * V = 1) (hσ : ∀ k, 0 ≤ σ k) (E : Set (N × N)) (g : ℝ) (hg : 0 < g)
     (hgap : ErasureGap U V E g) (hC : certNorm U V E < 1) :
     IsUniqueCompletionMinimizer (lowRank U V σ) E := by
-  sorry
+  intro Y hY hmin
+  rw [← ENNReal.ofReal_one, certNorm_lt_iff] at hC
+  obtain ⟨Z, hZ, hZ1⟩ := hC
+  exact nucNorm_unique U V σ hU hV hσ Z E g hZ.1 hZ1 hZ.2 hg hgap Y hY hmin
 
 end Frames
 
