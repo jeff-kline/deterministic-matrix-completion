@@ -92,6 +92,8 @@ Process-separated AI reviews have checked the paper's proofs; no independent hum
 
 Jeffery Kline, *The sharp threshold for nuclear-norm completion of strongly incoherent matrices*, version 1.0.0, 2026, [doi:10.5281/zenodo.25633180](https://doi.org/10.5281/zenodo.25633180). All versions: [doi:10.5281/zenodo.25633179](https://doi.org/10.5281/zenodo.25633179). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
+The paper is also deposited on Hexagon as [hexagon:2612.07928](https://hexagonmath.org/abs/2612.07928) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
 ## License
 
-The original paper, source, documentation and code are distributed under the [GNU General Public License, version 3 only](LICENSE).
+The original paper, source, documentation and code are distributed under the [GNU General Public License, version 3 only](LICENSE). The paper itself (the `.tex` files and `main.pdf` in `paper/`) is also available under CC BY 4.0.

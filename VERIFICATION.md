@@ -16,7 +16,7 @@ make verify
 
 ## Rebuilding the paper
 
-Run `make paper` separately after verification. It replaces `paper/main.pdf` with the rebuilt PDF. Different TeX versions can change the PDF hash recorded in the manifest. The living PDF differs from the tagged one only in its title block, which now shows the version and the DOI. The tagged PDF has SHA-256 `d70244063c8f3ae17dd0d77a940e343d6a7142fa4e41e832f52496b4652a453f`, and `make paper` on the Zenodo archive reproduces it.
+Run `make paper` separately after verification. It replaces `paper/main.pdf` with the rebuilt PDF. Different TeX versions can change the PDF hash recorded in the manifest. The living PDF differs from the tagged one only in its title block, which now shows the version, the DOI and the date of first release, and in its section "Release history". The tagged PDF has SHA-256 `d70244063c8f3ae17dd0d77a940e343d6a7142fa4e41e832f52496b4652a453f`, and `make paper` on the Zenodo archive reproduces it.
 
 The build requires `pdflatex`, `glyphtounicode.tex`, and the packages `amsmath`, `amssymb`, `amsthm`, `mathtools`, `booktabs`, `microtype`, `geometry`, `xcolor`, and `hyperref`. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts 2021.58693_2). The Makefile runs three LaTeX passes and checks the final log for undefined references, overfull boxes, and requests to rerun LaTeX.
 
