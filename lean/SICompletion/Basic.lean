@@ -8,7 +8,7 @@ public import MCThreshold.Certificate
 # Shared imports for the formalization of
 "The sharp threshold for nuclear-norm completion of strongly incoherent matrices".
 
-Every file of the project is a module: it starts with `module`, imports with `public import`, and wraps
+Every file in `SICompletion/` is a module: it starts with `module`, imports with `public import`, and wraps
 its declarations in `@[expose] public section` … `end`.
 -/
 

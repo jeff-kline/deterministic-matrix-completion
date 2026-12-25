@@ -8,7 +8,9 @@ public import SICompletion.Weighted
 
 The bound (7) with constants that do not depend on the dimension, on the condition that the second
 formula of (15) holds with an operator-norm error at most `ε`. The formula (15) itself, which the paper
-proves from the entry estimates of Lemma 7, is a hypothesis here.
+proves from the entry estimates of Lemma 7, is a hypothesis here. The bound also contains the probability
+that the gap (8) fails, as an explicit term. That this probability is small is not proved here. In the
+paper `ε = O(n^{-1-δ})`, so that `n ε = O(n^{-δ})`.
 -/
 
 @[expose] public section
@@ -38,12 +40,14 @@ range `[q₀, q₁]` of `q` inside `(p, 1)` and a gap `g > 0`. There are a radiu
 `q` in the range the equation (9) has on the disk `‖z‖ ≤ R₀` a root `u z` of smallest modulus, and the
 following holds for every radius `R` with `1 < R ≤ R₀` and in every dimension. Let `P`, `Q` be symmetric
 projections whose diagonal entries are within `κ₀` of `√q`, let `d ≥ 0`, and suppose (15) holds on the
-circle `‖z‖ = R` with operator-norm error at most `ε`. Then for every `j` both partial traces of
-`E T_j D T_j*` are at most `C R^{-2j} (L(d) + n ε)`, plus the cost `n ‖d‖_∞ P(gap fails)` of the masks
-without the gap.
+circle `‖z‖ = R` with operator-norm error at most `ε`. Then for every `j` the norms of both partial traces
+of `E T_j D T_j*` are at most `C R^{-2j} (L(d) + n ε)`, with `n` the larger dimension, plus the cost
+`n' ‖d‖_∞ P(gap fails)` of the masks without the gap, with `n'` the dimension of the traced index.
 
 That the gap (8) fails with small probability is not proved here; the paper takes it from Blanchi's
-theorem. The paper's conditions on the size of `d` enter only through `ε` and the last term. -/
+theorem. The paper's conditions on the size of `d` enter only through `ε` and the last term. For given
+data the hypothesis on (15) holds for some finite `ε`, since both sides are bounded on the circle; what
+the paper's proof of (15) adds is that `n ε` tends to zero. -/
 theorem prop6_assuming_second_moment (p q₀ q₁ g : ℝ) (hp : 0 < p) (hpq : p < q₀) (h01 : q₀ ≤ q₁)
     (hq : q₁ < 1) (hg : 0 < g) :
     ∃ R₀ κ₀ C : ℝ, 1 < R₀ ∧ R₀ * (1 - g) < 1 ∧ 0 < κ₀ ∧ ∀ q ∈ Set.Icc q₀ q₁, ∃ u : ℂ → ℂ,

@@ -17,6 +17,8 @@ import SICompletion
 #print axioms SICompletion.not_minimizer_of_one_lt_certNorm
 #print axioms SICompletion.exFrame_orthonormal
 #print axioms SICompletion.certNorm_exFrame_zero
+#print axioms SICompletion.erasureGap_exFrame_zero
+#print axioms SICompletion.recovery_exFrame
 #print axioms SICompletion.certNorm_exFrame_one
 
 #print axioms SICompletion.resA_eq

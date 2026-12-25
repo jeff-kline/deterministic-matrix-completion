@@ -214,7 +214,7 @@ theorem erasureGap_iff_hasGap (U V : Matrix N K ℝ) (hU : Uᵀ * U = 1) (hV : V
     rw [h1, h2]
     linarith
 
-set_option linter.unusedSectionVars false in
+omit [DecidableEq K] in
 /-- The interpolation map `L = B M (I - M H M)⁻¹ M` of Section 5 is `B F(1)` of Section 3. No gap is
 assumed: the two matrices to be inverted are singular together. -/
 theorem interpMap_eq_resF (U V : Matrix N K ℝ) (I : Finset (N × N)) :

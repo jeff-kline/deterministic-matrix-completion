@@ -287,7 +287,7 @@ theorem certNorm_lt_of_pilot (U V : Matrix N K ℝ) (hU : Uᵀ * U = 1) (hV : V�
 
 /-- The deterministic recovery mechanism of Theorem 1: an approximate certificate of norm at most `c'`
 whose correction has norm below `1 - c'` gives unique recovery for every erased set inside the retained
-erasures. -/
+erasures. The gap hypothesis holds for example in `erasureGap_exFrame_zero`. -/
 theorem recovery_of_pilot (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 1) (hV : Vᵀ * V = 1)
     (hσ : ∀ k, 0 ≤ σ k) (I : Finset (N × N)) (g : ℝ) (hg : 0 < g)
     (hgap : ErasureGap U V (↑I) g) (Z₀ : Matrix N N ℝ) (hZ₀ : normalProj U V Z₀ = Z₀)

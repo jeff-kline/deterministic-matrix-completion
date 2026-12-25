@@ -6,7 +6,7 @@ public import SICompletion.Resolvent
 # Averaging over the Bernoulli mask
 
 `bernE p f` is the expectation of `f` over the random set of erased cells, each cell erased independently
-with probability `p`. The statements here are the exact identities behind (15) and the first row equation (16).
+with probability `p`. The statements here are the exact identities behind (15) and the row equation (16).
 They are not assembled into a proof of (15): the estimates of the error terms are not formalized.
 -/
 
@@ -75,7 +75,7 @@ theorem bernE_condition {E : Type*} [AddCommMonoid E] [Module ℝ E] (p : ℝ) (
   congr 2 <;> ring
 
 /-- The conditional row computation for the first moment, with its error written out. With
-`ℓ = F¹_{ii}` and `ℓ₀` the scalar satisfying `p (1-λ) ℓ₀ = (1-p) λ`:
+`a = A⁰_{i:}`, `ℓ = F¹_{ii}` and `ℓ₀` the scalar satisfying `p (1-λ) ℓ₀ = (1-p) λ`:
 `p F¹_{i:} - λ (p A¹_{i:} + (1-p) A⁰_{i:}) = p (1-λ) (ℓ - ℓ₀) a`. -/
 theorem bit_average_first (H : Matrix ι ι ℂ) (hH : Hᵀ = H) (z : ℂ) (J : Finset ι) (i : ι)
     (hi : i ∉ J) (h₀ : IsUnit (1 - z • (H * mask J)))
@@ -93,7 +93,9 @@ theorem bit_average_first (H : Matrix ι ι ℂ) (hH : Hᵀ = H) (z : ℂ) (J : 
   rw [e3, e4]
   linear_combination resA H z J i k * hℓ₀
 
-/-- The conditional row computation behind the first row equation (16), with its error written out:
+/-- The conditional row computation behind the row equation (16), with its error written out. The
+superscripts 0, 1 are the forced states `J` and `insert i J`, `a = A⁰_{i:}` with entrywise conjugate `ā`,
+`ℓ = F¹_{ii}`, `Y = F D F*`, and `ℓ₀` is the scalar satisfying `p (1-λ) ℓ₀ = (1-p) λ`:
 `p Y¹_{i:} - λ (p (A¹ D F¹*)_{i:} + (1-p) (A⁰ D F⁰*)_{i:})
   = p (1-λ) (ℓ - ℓ₀) a D F⁰* + p (1-λ) Y¹_{ii} ā`. -/
 theorem bit_average_second (H : Matrix ι ι ℂ) (hH : Hᵀ = H) (z : ℂ) (J : Finset ι) (i : ι)

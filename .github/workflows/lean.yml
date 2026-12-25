@@ -38,6 +38,12 @@ jobs:
       - name: Print axioms
         working-directory: lean
         run: lake env lean SICompletionAudit.lean 2>&1 | tee axioms.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: lean-axioms
+          path: lean/axioms.txt
+          if-no-files-found: warn
       - name: Check for placeholders and extra axioms
         working-directory: lean
         run: |

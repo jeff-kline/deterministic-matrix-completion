@@ -186,7 +186,8 @@ lemma a_pair (U V : Matrix N K ℝ) (σ : K → ℝ) (W : Matrix N N ℝ) :
   simp only [trace, diag, mul_diagonal]
 
 omit [Fintype K] in
-/-- For a contraction `W` each column pairing is at most one, and equality forces `W v_k = u_k`. -/
+/-- For a contraction `W` each column pairing is at most one, and equality forces `W v_k = u_k`,
+with `u_k`, `v_k` the columns of `U`, `V`. -/
 lemma a_col (U V : Matrix N K ℝ) (hU : Uᵀ * U = 1) (hV : Vᵀ * V = 1) (W : Matrix N N ℝ)
     (hW : opNorm W ≤ 1) (k : K) :
     (Vᵀ * (Wᵀ * U)) k k ≤ 1 ∧ ((Vᵀ * (Wᵀ * U)) k k = 1 → ∀ i, (W * V) i k = U i k) := by

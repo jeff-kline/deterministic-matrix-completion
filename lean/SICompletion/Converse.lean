@@ -6,10 +6,12 @@ public import SICompletion.ConverseLemmas
 /-!
 # The deterministic step of the converse half of Theorem 1 (Section 5)
 
-The subgradients of the nuclear norm at `X = U diag(σ) Vᵀ` with positive `σ` are `S + D` with `D` a normal
-contraction. Consequently `X` is a minimizer of the completion program exactly when `C ≤ 1`, and it is not
-a minimizer when `C > 1`. That `C > 1` with probability tending to one below the threshold is not formalized. The last two statements show, for one `2 × 2` target of rank one, that `C` can
-be on either side of one.
+A contraction `W` with `⟨W, X⟩ = ∑ σ_k` (by duality, a subgradient of the nuclear norm at
+`X = U diag(σ) Vᵀ`, `σ` positive) is `S + D` with `D` a normal contraction. The reverse inclusion is in the
+imported library. Consequently `X` is a minimizer of the completion program exactly when `C ≤ 1`, and it is
+not a minimizer when `C > 1`. That `C > 1` with probability tending to one below the threshold is not
+formalized. The statements at the end treat one singular frame in dimension two: `C` can be on either side
+of one, and with the cell `(0, 0)` erased the hypotheses of the recovery statement hold.
 -/
 
 @[expose] public section
@@ -142,7 +144,7 @@ theorem minimizer_iff_certNorm_le_one (U V : Matrix N K ℝ) (σ : K → ℝ) (h
     (((a_continuous_restrict E).matrix_transpose).matrix_mul (a_continuous_restrict E)).matrix_trace
   obtain ⟨W₀, hW₀, hW₀min⟩ := hK.exists_isMinOn ⟨_, hSK⟩ hf.continuousOn
   set w := a_restrict E W₀ with hw
-  -- the first-order condition at the point of `𝒦` with the smallest restriction
+  -- the first-order condition at the point `W₀`, whose restriction to `E` has the smallest norm
   have step1 : ∀ W : Matrix N N ℝ, opNorm W ≤ 1 → frobInner W (lowRank U V σ) = ∑ k, σ k →
       frobInner w w ≤ frobInner W w := by
     intro W hW1 hW2
@@ -263,7 +265,7 @@ theorem not_minimizer_of_one_lt_certNorm (U V : Matrix N K ℝ) (σ : K → ℝ)
 
 end Frames
 
-/-- The frame `(3/5, 4/5)ᵀ`, used on both sides in the two instances below. -/
+/-- The frame `(3/5, 4/5)ᵀ`, used on both sides in the instances below. -/
 def exFrame : Matrix (Fin 2) (Fin 1) ℝ := !![3 / 5; 4 / 5]
 
 /-- `exFrame` has orthonormal columns. -/
@@ -350,6 +352,27 @@ theorem certNorm_exFrame_zero :
     constructor <;> intro ht <;> linarith) (by norm_num [a_exC, a_exP])
   rw [h]
   norm_num
+
+/-- For the same frame, the erased cell `(0, 0)` has the gap `g = 256/625`. -/
+theorem erasureGap_exFrame_zero : ErasureGap exFrame exFrame {(0, 0)} (256 / 625) := by
+  intro H hH
+  have h01 : H 0 1 = 0 := hH 0 1 (by simp)
+  have h10 : H 1 0 = 0 := hH 1 0 (by simp)
+  have h11 : H 1 1 = 0 := hH 1 1 (by simp)
+  have p00 : a_exP 0 0 = 16 / 25 := rfl
+  rw [← gr_frobInner_self, a_exProj]
+  simp only [frobInner, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply,
+    Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul, a_exC, h01, h10, h11, p00]
+  exact le_of_eq (by ring)
+
+/-- The hypotheses of `unique_of_certNorm_lt_one` hold together: with the cell `(0, 0)` erased, every
+target with the singular frame `exFrame` is the unique minimizer. -/
+theorem recovery_exFrame (σ : Fin 1 → ℝ) (hσ : ∀ k, 0 ≤ σ k) :
+    IsUniqueCompletionMinimizer (lowRank exFrame exFrame σ) {(0, 0)} := by
+  refine unique_of_certNorm_lt_one _ _ σ exFrame_orthonormal exFrame_orthonormal hσ _ (256 / 625)
+    (by norm_num) erasureGap_exFrame_zero ?_
+  rw [certNorm_exFrame_zero, ← ENNReal.ofReal_one]
+  exact (ENNReal.ofReal_lt_ofReal_iff one_pos).mpr (by norm_num)
 
 /-- For the same frame and the erased cell `(1, 1)`, `C = 16/9 > 1`. -/
 theorem certNorm_exFrame_one :

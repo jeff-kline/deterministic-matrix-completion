@@ -5,9 +5,9 @@ public import SICompletion.BranchLemmas
 /-!
 # The scalar functions (9), the identities (10) and the contraction (11)
 
-`q = s²` with `s = 1 - k/n` is the fraction of the normal space at the actual rank (not its limit), `ρ = 1 - q`, `p` is the erasure probability, and
-`u(z)` is the branch at zero of `u = z (p + (1-p) ρ u)(1 + q u)`, with `λ = p + (1-p) ρ u` and
-`ℓ = λ / (p (1 - ρ u))`.
+`q = s²` with `s = 1 - k/n` is the fraction of the normal space at the actual rank (not its limit),
+`ρ = 1 - q`, `p` is the erasure probability, and `u(z)` is the branch at zero of
+`u = z (p + (1-p) ρ u)(1 + q u)`, with `λ = p + (1-p) ρ u` and `ℓ = λ / (p (1 - ρ u))`.
 -/
 
 @[expose] public section
@@ -27,7 +27,8 @@ def branchEll (p q : ℝ) (u : ℂ) : ℂ := branchLam p q u / (p * (1 - (1 - q)
 /-- The fixed point equation `u = z (p + (1-p) ρ u)(1 + q u)` of (9). -/
 def BranchEq (p q : ℝ) (z u : ℂ) : Prop := u = z * branchLam p q u * (1 + q * u)
 
-/-- The identities (10). Besides `p ≠ 0` and `1 - ρ u ≠ 0`, no nonvanishing assumption is needed. -/
+/-- The scalar identities of (10), and `p (1-λ) ℓ = (1-p) λ` of Section 3.3. Besides `p ≠ 0` and
+`1 - ρ u ≠ 0`, no nonvanishing assumption is needed. The matrix identity of (10) is `scalar_resolvent`. -/
 theorem scalar_identities (p q ρ z u lam ℓ h : ℂ) (hρ : ρ = 1 - q)
     (hu : u = z * lam * (1 + q * u)) (hlam : lam = p + (1 - p) * ρ * u)
     (hℓ : ℓ = lam / (p * (1 - ρ * u))) (hh : h = ρ * (1 + q * u))
@@ -92,7 +93,7 @@ theorem scalar_resolvent {ι : Type*} [Fintype ι] [DecidableEq ι] (H : Matrix 
     module
   rw [Matrix.inv_eq_right_inv hmul, e, smul_smul, hpl, div_mul_cancel₀ _ hden]
 
-/-- At radius one: `u₁ = p / (q (1-p))` is a fixed point, and the distance of the left side of (11) from
+/-- At `z = 1`: `u₁ = p / (q (1-p))` is a fixed point, and the distance of the left side of (11) from
 one is `p (q-p) / (q (1-p)) > 0`. -/
 theorem contraction_at_one (p q : ℝ) (hp : 0 < p) (hpq : p < q) (hq : q < 1) :
     p / (q * (1 - p))
@@ -108,9 +109,11 @@ theorem contraction_at_one (p q : ℝ) (hp : 0 < p) (hpq : p < q) (hq : q < 1) :
     ring
   · exact div_pos (mul_pos hp (by linarith)) (mul_pos (hp.trans hpq) (by linarith))
 
-/-- The branch of (9) on a fixed disk of radius `R > 1`, with the contraction (11) and the bounds on the
-denominators and on `ℓ`, uniformly for `q` in a compact subinterval of `(p, 1)`. The constants `R`, `δ₀`
-and `K` depend only on `p`, `q₀` and `q₁`; the radius `r₀` that singles out the branch may depend on `q`. -/
+/-- On a fixed disk of radius `R > 1` the equation (9) has a unique root `u` with `|u| ≤ r₀`, and this root
+satisfies the contraction (11) and the bounds on the denominators and on `ℓ`, uniformly for `q` in a compact
+subinterval of `(p, 1)`. The constants `R`, `δ₀` and `K` depend only on `p`, `q₀` and `q₁`; the radius `r₀`
+that singles out the root may depend on `q`. That these roots form the analytic branch at zero is not
+stated. -/
 theorem uniform_branch (p q₀ q₁ : ℝ) (hp : 0 < p) (hpq : p < q₀) (h01 : q₀ ≤ q₁) (hq : q₁ < 1) :
     ∃ R δ₀ K : ℝ, 1 < R ∧ 0 < δ₀ ∧ ∀ q ∈ Set.Icc q₀ q₁, ∃ r₀ : ℝ,
       p / (q * (1 - p)) ≤ r₀ ∧ r₀ ≤ K ∧ ∀ z : ℂ, ‖z‖ ≤ R →

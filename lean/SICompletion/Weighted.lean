@@ -13,8 +13,10 @@ public import SICompletion.Scalars
 parameter `q` is free in the algebra; the paper takes `q = s²` with `s` the common approximate diagonal
 of `P` and `Q`, and `ρ = 1 - q`. Matrix norms are ℓ² operator norms.
 
-`prop6_of_approx` is Proposition 6 **assuming the second formula of (15)**: the approximation of the
-averaged second moment is a hypothesis, and no probabilistic estimate is proved here.
+`prop6_of_approx` is the bound (7) for the average restricted to the gap event. It assumes the second
+formula of (15), and it takes the bounds on `u`, `ℓ` and the contraction (11) as hypotheses.
+`SICompletion.PropSix` proves those bounds and restores the masks without the gap. No probabilistic
+estimate is proved here.
 -/
 
 @[expose] public section
@@ -51,14 +53,13 @@ def mainY {ι : Type*} [Fintype ι] [DecidableEq ι] (f : Matrix ι ι ℂ) (p :
     Matrix ι ι ℂ :=
   f * cdiag d * fᴴ + (((1 - p) / (p ^ 2 * ‖ℓ‖ ^ 2) : ℝ) : ℂ) • (f * cdiag y * fᴴ)
 
+omit [Fintype N] [Fintype N'] in
 /-- The squared entry magnitudes of `I + u (H - ρ I)`. No property of `P` or `Q` is used. -/
 theorem kernel_sq (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (u : ℂ) (q : ℝ) (x y : N × N') :
     ‖(1 + u • (kronCompl P Q - (1 - (q : ℂ)) • (1 : Matrix (N × N') (N × N') ℂ))) x y‖ ^ 2
       = (1 - ‖u‖ ^ 2 * q ^ 2) * (if x = y then 1 else 0)
         + ‖u‖ ^ 2 * (P x.1 y.1) ^ 2 * (Q x.2 y.2) ^ 2
         + kerD P Q u q x * (if x = y then 1 else 0) := by
-  -- the frozen statement keeps the `Fintype` instances of the section
-  have _ := Fintype.card N + Fintype.card N'
   by_cases hxy : x = y
   · obtain rfl := hxy
     have h : (1 + u • (kronCompl P Q - (1 - (q : ℂ)) • (1 : Matrix (N × N') (N × N') ℂ))) x x
@@ -408,8 +409,8 @@ def termT {ι : Type*} [Fintype ι] [DecidableEq ι] (B H : Matrix ι ι ℂ) (J
   B * mask J * (H * mask J) ^ j
 
 /-- Coefficient extraction on the circle `‖z‖ = R`, first partial trace: for a nonnegative combination
-over masks that have the gap, a bound for the average of `B F D F* B*` on the circle bounds every
-coefficient `R^{2j} T_j D T_j*`. -/
+over masks that have the gap, a bound that holds at every point of the circle for the partial trace of
+the average of `B F D F* B*` over the masks also bounds that of every coefficient `R^{2j} T_j D T_j*`. -/
 theorem coefficient_bound_of_circle₁ (B H : Matrix (N × N') (N × N') ℂ) (g R C : ℝ)
     (G : Finset (Finset (N × N'))) (w : Finset (N × N') → ℝ) (hw : ∀ J ∈ G, 0 ≤ w J)
     (hgap : ∀ J ∈ G, HasGap H g J) (hR : 0 < R) (hRg : R * (1 - g) < 1) (d : N × N' → ℝ)
@@ -443,7 +444,7 @@ def prop6C₁ (p K q s κ κ' δ : ℝ) : ℝ :=
   p ^ 2 * K ^ 2 * (1 + K * |1 - q|) ^ 2
     * (1 + (1 - p) * (max 0 (1 + κ') + K ^ 2 * (s + κ) ^ 2) / δ)
 
-/-- The coefficient of `n ε` in `prop6_of_approx`. -/
+/-- The coefficient of `n ε` in `prop6_of_approx`, where `n` is the larger of the two dimensions. -/
 def prop6C₂ (p K q δ : ℝ) : ℝ := (1 - p) * (1 + K * |1 - q|) ^ 2 / δ + 1
 
 /-- The restricted expectation as a sum over the masks with the gap. -/
@@ -533,8 +534,8 @@ theorem b_prop6_arith (p K q s κ κ' δ ε Ld n : ℝ) (ℓ u : ℂ) (hp : 0 < 
   rw [hα, hcα]
   linarith
 
-/-- Proposition 6, bound (7), **assuming the second formula of (15)** with an operator-norm error at most
-`ε` on the circle `‖z‖ = R`, for the average restricted to the gap event, with `y = diag E Y`. The scalar
+/-- The bound (7) for the average restricted to the gap event, **assuming the second formula of (15)** with
+an operator-norm error at most `ε` on the circle `‖z‖ = R`, with `y = diag E Y`. The scalar
 functions `ℓ`, `u` are any functions that are bounded by `K` on the circle and satisfy the contraction
 (11) with margin `δ`. The constants depend only on `p, K, q, s, κ, κ', δ`. The masks without the gap are
 not included here; see `restore_off_gap`. -/
@@ -608,7 +609,7 @@ theorem prop6_of_approx (P : Matrix N N ℝ) (Q : Matrix N' N' ℝ) (hP : IsSymm
 mask has the gap with `g = 1`; `u = 0`, `ℓ = 1`, `s = q = 1`, `R = 2`, `K = 1`, `κ = κ' = 0`, `δ = p`,
 and (15) is exact (`ε = 0`). This shows only that the hypotheses are consistent: `q = 1` is outside the
 paper's range, and `u = 0` is not the branch (9) there. -/
-theorem prop6_instance (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (d : Fin 1 × Fin 1 → ℝ) :
+theorem prop6_instance (p : ℝ) (hp : 0 < p) (d : Fin 1 × Fin 1 → ℝ) :
     let P : Matrix (Fin 1) (Fin 1) ℝ := 1
     IsSymmProj P ∧ (∀ i, |P i i - 1| ≤ 0) ∧ (∀ x, kerD P P 0 1 x ≤ 0) ∧
     (∀ J, HasGap (kronCompl P P) 1 J) ∧
@@ -617,8 +618,6 @@ theorem prop6_instance (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (d : Fin 1 × Fin 
       ‖gapY (kronCompl P P) 1 p z d
           - mainY (fMat (kronCompl P P) p 1 0 1) p 1 d
               (fun x => (gapY (kronCompl P P) 1 p z d x x).re)‖ ≤ 0 := by
-  -- the frozen statement records `p ≤ 1`, which the computation does not need
-  have _ := hp1
   intro P
   have hH : kronCompl P P = 0 := by
     have h : kronC P P = 1 := by

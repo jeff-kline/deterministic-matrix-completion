@@ -284,7 +284,7 @@ theorem isUnit_of_gap (H : Matrix ι ι ℂ) (g : ℝ) (z : ℂ) (J : Finset ι)
   rw [hd]
   exact hu
 
-/-- The two second-moment identities that follow from (12):
+/-- The two second-moment identities that follow from (12), with `a = A⁰_{i:}` and `ℓ = F¹_{ii}`:
 `Y¹_{i:} = ℓ a D (F⁰)* + Y¹_{ii} ā`, `Y¹_{ii} = |ℓ|² a D a*`, and `Y⁰_{i:} = 0`. -/
 theorem forced_bit_second_moment (H : Matrix ι ι ℂ) (hH : Hᵀ = H) (z : ℂ) (J : Finset ι) (i : ι)
     (hi : i ∉ J) (h₀ : IsUnit (1 - z • (H * mask J)))

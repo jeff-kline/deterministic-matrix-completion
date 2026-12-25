@@ -15,7 +15,7 @@ cells, so the paper's projection `M` onto the missing entries is the restriction
 * `IsCompletionMinimizer X E`, `IsUniqueCompletionMinimizer X E`: `X` minimizes, respectively is the only
   minimizer of, the nuclear norm among the matrices that agree with `X` outside `E`.
 * `ErasureGap U V E g`: `g ‖H‖_F² ≤ ⟨H, B H⟩` for every `H` supported on `E`. This is the form in which
-  the gap event (8) is used.
+  the gap event (8) is used in Section 5.
 -/
 
 @[expose] public section
@@ -113,7 +113,7 @@ theorem nucNorm_growth (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 
     rw [Real.sqrt_eq_zero'.mpr hg.le]
     exact h
 
-/-- The deterministic half of the recovery statement of Theorem 1: if `C < 1` and there is a positive gap
+/-- The deterministic step of the recovery statement of Theorem 1: if `C < 1` and there is a positive gap
 on the erased set, then `X` is the unique minimizer. -/
 theorem unique_of_certNorm_lt_one (U V : Matrix N K ℝ) (σ : K → ℝ) (hU : Uᵀ * U = 1)
     (hV : Vᵀ * V = 1) (hσ : ∀ k, 0 ≤ σ k) (E : Set (N × N)) (g : ℝ) (hg : 0 < g)
