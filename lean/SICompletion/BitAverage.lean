@@ -67,6 +67,7 @@ theorem bernE_condition {E : Type*} [AddCommMonoid E] [Module ℝ E] (p : ℝ) (
     have e : Fintype.card ι - (K.card + 1) = Fintype.card ι - 1 - K.card := by omega
     rw [hw, bernW, Finset.card_insert_of_notMem hiK, e, pow_succ]
     ring
+  dsimp only
   rw [Finset.insert_eq_of_mem (Finset.mem_insert_self i K), Finset.erase_insert hiK,
     Finset.erase_eq_of_notMem hiK, ← add_smul (bernW p K), h0, h1]
   have hs : (1 - p) * w + p * w = w := by ring
