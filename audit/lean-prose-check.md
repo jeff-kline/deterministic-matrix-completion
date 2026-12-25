@@ -6,7 +6,7 @@ Verdict: CLEAN WITH MINOR ITEMS (round 3; no round found a must-fix item, and ev
 
 **What was done with the findings.** Round 1 checked commit 95b6a62 and asked for nine changes. All were applied, the comment changes in commit 502953a, whose CI build passed ([run 51800847052](https://github.com/jeff-kline/deterministic-matrix-completion/actions/runs/51800847052)). Round 2 found all nine resolved and asked for one more, a uniformity condition in the note on Proposition 6. Round 3 asked for two changes in the paper and two in `audit/README.md`. The changes of rounds 2 and 3 were applied in the reviewer's words and were not checked again.
 
-SHA-256 of the files with the final wording:
+SHA-256 of the files with the final wording, as tagged in v1.0.0:
 
 - `README.md`: `fc7afb280f857804584b510764fcf9ae6af475920ddee2011b9b54db23adee93`
 - `lean/README.md`: `045b7106e23bb789b18ff0023d6f1c04c1ce56cc149322e9db792719c98f2882`

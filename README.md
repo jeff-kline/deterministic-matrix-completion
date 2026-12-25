@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: v1.0.0 release candidate.** Independent expert review is pending. [Read the paper (PDF)](paper/main.pdf) · [Check the proof and computations](VERIFICATION.md) · [Release record](ADMISSION.md)
+**Status: version 1.0.0 admitted 2026-12-25.** Tag [`v1.0.0`](https://github.com/jeff-kline/deterministic-matrix-completion/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25633180](https://doi.org/10.5281/zenodo.25633180), all versions [10.5281/zenodo.25633179](https://doi.org/10.5281/zenodo.25633179). The archive has been verified. The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and independent expert review is pending. [Read the paper (PDF)](paper/main.pdf) · [Check the proof and computations](VERIFICATION.md) · [Release record](ADMISSION.md)
 
 Nuclear-norm minimization is a standard convex method for filling in the missing entries of a low-rank matrix. [Candès and Tao](https://arxiv.org/abs/0903.1476) proved in 2009 that it recovers a matrix with a small strong incoherence parameter from a random sample of entries whose size is within logarithmic factors of the minimum. When the rank is proportional to the dimension, we find the exact limiting fraction of entries that this method needs for such matrices. It equals the threshold that [Amelunxen, Lotz, McCoy and Tropp](https://arxiv.org/abs/1303.6672) found for Gaussian measurements.
 
@@ -90,7 +90,7 @@ Process-separated AI reviews have checked the paper's proofs; no independent hum
 
 ## Citation
 
-Jeffery Kline, *The sharp threshold for nuclear-norm completion of strongly incoherent matrices*, v1.0.0 release candidate, 2026. Identify the Git commit used until a permanent archive is available. [Citation metadata](CITATION.cff)
+Jeffery Kline, *The sharp threshold for nuclear-norm completion of strongly incoherent matrices*, version 1.0.0, 2026, [doi:10.5281/zenodo.25633180](https://doi.org/10.5281/zenodo.25633180). All versions: [doi:10.5281/zenodo.25633179](https://doi.org/10.5281/zenodo.25633179). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 

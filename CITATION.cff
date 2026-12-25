@@ -13,3 +13,12 @@ keywords:
   - nuclear norm
   - phase transitions
   - incoherence
+date-released: 2026-12-25
+doi: "10.5281/zenodo.25633180"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25633180"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25633179"
+    description: "All versions"

@@ -6,7 +6,7 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.0.0: release candidate prepared 25 December 2026. This version has not been released or archived.
+- 1.0.0: admitted 25 December 2026; tag `v1.0.0` (commit 65d641a), version DOI [10.5281/zenodo.25633180](https://doi.org/10.5281/zenodo.25633180). The tagged copy calls itself a release candidate, and its reading copy carries no DOI. The living copy shows the version and the DOI.
 
 ## Preservation
 
